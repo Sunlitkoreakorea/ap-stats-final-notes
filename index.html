@@ -497,6 +497,21 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
 @keyframes hitbox{0%,55%{box-shadow:0 0 0 3px var(--hl),0 0 0 9px var(--hl-soft)}100%{box-shadow:var(--shadow)}}
 @keyframes hith3{0%,55%{background:var(--hl)}100%{background:transparent}}
 @media (max-width:960px){.sx{padding-top:calc(14px + env(safe-area-inset-top,0px))}.sx-box{max-height:84vh}.sx-foot{display:none}}
+/* 기록 동기화 */
+.sync-box{padding:20px clamp(16px,3vw,26px) 22px;gap:14px;overflow:auto}
+.sync-head{display:flex;justify-content:space-between;align-items:center}
+.sync-head h3{font-size:1.2rem;font-weight:700}
+.sync-head .iconbtn{border:1px solid var(--line);background:transparent;border-radius:9px;width:32px;height:32px;cursor:pointer;color:var(--ink-2)}
+.sync-lead{font-size:.88rem;color:var(--ink-2)}
+.sync-sec{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.sync-sum{font-size:.85rem;color:var(--ink-2)}
+.sync-box textarea{width:100%;box-sizing:border-box;font-family:var(--f-mono);font-size:.72rem;line-height:1.45;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:var(--ink);resize:vertical;word-break:break-all}
+.sync-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sync-msg{font-size:.82rem;color:var(--ink-3)}
+.sync-msg.bad{color:var(--bad)}
+.sync-msg.ok{color:var(--ok)}
+.sync-preview{background:var(--accent-bg);border:1px solid var(--accent-line);border-radius:12px;padding:12px 14px;font-size:.86rem;display:flex;flex-direction:column;gap:10px}
+#syncBtn{margin-top:6px}
 /* 정주행 */
 .run-top{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
 .run-head h2{font-size:1.7rem;font-weight:700;letter-spacing:-.025em;margin:4px 0 10px}
@@ -580,6 +595,7 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
   <div class="sb-foot">
     <div class="sb-prog" id="sbProg"></div>
     <button class="theme-btn" id="themeBtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><span id="themeLbl">화면 모드</span></button>
+    <button class="theme-btn" id="syncBtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 01-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg><span>기록 동기화</span></button>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -2087,6 +2103,24 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
 </div>
 
 
+<div class="sx" id="sync" hidden>
+  <div class="sx-box sync-box" role="dialog" aria-modal="true" aria-labelledby="syncH">
+    <div class="sync-head"><h3 id="syncH">기록 동기화</h3><button class="iconbtn" id="syncClose" type="button" aria-label="닫기">✕</button></div>
+    <p class="sync-lead">노트북을 바꿀 때 쓰세요. 지금 기기에서 <b>코드 복사</b> → 다른 기기에서 <b>붙여 넣고 가져오기</b>. 두 기기의 푼 답·별표·정주행 기록이 합쳐지고, 정주행 위치는 가져온 쪽을 따릅니다.</p>
+    <section class="sync-sec">
+      <p class="eyebrow">1 · 이 기기의 기록 내보내기</p>
+      <p class="sync-sum" id="syncMine"></p>
+      <textarea id="syncOut" readonly rows="3" aria-label="내보낸 동기화 코드"></textarea>
+      <div class="sync-row"><button class="btn primary" id="syncCopy" type="button">코드 복사</button><span class="sync-msg" id="syncCopyMsg"></span></div>
+    </section>
+    <section class="sync-sec">
+      <p class="eyebrow">2 · 다른 기기의 코드 가져오기</p>
+      <textarea id="syncIn" rows="3" placeholder="APS1.로 시작하는 코드를 붙여 넣으세요" aria-label="가져올 동기화 코드"></textarea>
+      <div class="sync-row"><button class="btn" id="syncCheck" type="button">코드 확인</button><span class="sync-msg" id="syncInMsg"></span></div>
+      <div class="sync-preview" id="syncPreview" hidden></div>
+    </section>
+  </div>
+</div>
 <div class="sx" id="sx" hidden>
   <div class="sx-box" role="dialog" aria-modal="true" aria-label="개념 검색">
     <div class="sx-in">
@@ -4227,6 +4261,87 @@ $("#runDots").addEventListener("click",e=>{const b=e.target.closest("[data-ri]")
 $("#runRestart").addEventListener("click",()=>{$("#runToc").open=false;runGo(0);});
 $("#runEnd").addEventListener("click",e=>{if(e.target.closest("#runAgain")){store.run.seen={};runGo(0);}});
 runBuild();
+
+/* ---------- 기록 동기화 코드: 내보내기 / 가져오기(합치기) ---------- */
+const SYNC_KEYS=["answers","stars","known","recent","run","exam","lang"];
+const EX_RANK={intro:0,solve:1,marked:2,graded:3};
+function b64u(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64u(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+async function syncEncode(){
+  const o={v:1,t:Date.now()};SYNC_KEYS.forEach(k=>{if(store[k]!==undefined)o[k]=store[k];});
+  const bytes=new TextEncoder().encode(JSON.stringify(o));
+  if(typeof CompressionStream==="function"){
+    try{const st=new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "APS1."+b64u(new Uint8Array(await new Response(st).arrayBuffer()));}catch(e){}
+  }
+  return "APS0."+b64u(bytes);
+}
+async function syncDecode(code){
+  const m=/^APS([01])\.([A-Za-z0-9_-]+)$/.exec(String(code).replace(/\s+/g,""));
+  if(!m) throw new Error("코드 형식이 아니에요. APS1.로 시작하는 코드 전체를 붙여 넣으세요.");
+  let u;try{u=unb64u(m[2]);}catch(e){throw new Error("코드 일부가 잘린 것 같아요. 다시 복사해 주세요.");}
+  if(m[1]==="1"){
+    if(typeof DecompressionStream!=="function") throw new Error("이 브라우저는 압축된 코드를 풀 수 없어요. Chrome이나 Edge 최신 버전을 쓰세요.");
+    try{const st=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"));u=new Uint8Array(await new Response(st).arrayBuffer());}catch(e){throw new Error("코드 일부가 잘린 것 같아요. 다시 복사해 주세요.");}
+  }
+  let o;try{o=JSON.parse(new TextDecoder().decode(u));}catch(e){throw new Error("코드를 읽을 수 없어요. 다시 복사해 주세요.");}
+  if(!o||o.v!==1||typeof o.answers!=="object") throw new Error("이 사이트의 동기화 코드가 아니에요.");
+  return o;
+}
+function syncSummary(o){
+  const a=o.answers||{},ids=Object.keys(a).filter(id=>Q.some(q=>q.id===id));
+  const right=ids.filter(id=>a[id].status==="right").length;
+  const run=o.run||{},si=RUN.findIndex(x=>x.key===run.key),step=si>=0?si+1:(run.i|0)+1;
+  return {n:ids.length,right,stars:(o.stars||[]).length,step:Object.keys(run.seen||{}).length?Math.min(step,RUN.length):0,exam:(o.exam&&o.exam.phase)||"intro"};
+}
+function syncMerge(o){
+  store.answers=Object.assign({},store.answers,o.answers||{});
+  store.stars=[...new Set([...(store.stars||[]),...(o.stars||[])])];
+  store.known=[...new Set([...(store.known||[]),...(o.known||[])])];
+  if(Array.isArray(o.recent)) store.recent=[...new Set([...o.recent,...(store.recent||[])])].slice(0,Math.max(o.recent.length,(store.recent||[]).length));
+  if(o.run) store.run={i:o.run.i|0,key:o.run.key,seen:Object.assign({},store.run.seen,o.run.seen||{})};
+  if(o.exam&&(EX_RANK[o.exam.phase]||0)>=(EX_RANK[store.exam.phase]||0)) store.exam=o.exam;
+  if(o.lang) store.lang=o.lang;
+  save();
+}
+const EX_LABEL={intro:"시작 안 함",solve:"푸는 중",marked:"제출함",graded:"채점함"};
+let syncPending=null;
+async function syncOpen(){
+  document.body.classList.remove("nav-open");
+  $("#sync").hidden=false;
+  const me=syncSummary(store);
+  $("#syncMine").textContent=`푼 문제 ${me.n}개(${me.right}개 맞음) · 별표 ${me.stars}개 · 정주행 ${me.step?me.step+"/"+RUN.length+"단계":"시작 전"}`;
+  $("#syncOut").value="만드는 중…";$("#syncCopyMsg").textContent="";
+  $("#syncIn").value="";$("#syncInMsg").textContent="";$("#syncInMsg").className="sync-msg";$("#syncPreview").hidden=true;syncPending=null;
+  $("#syncOut").value=await syncEncode();
+}
+function syncClose(){$("#sync").hidden=true;}
+$("#syncBtn").addEventListener("click",syncOpen);
+$("#syncClose").addEventListener("click",syncClose);
+$("#sync").addEventListener("mousedown",e=>{if(e.target.id==="sync")syncClose();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sync").hidden)syncClose();});
+$("#syncCopy").addEventListener("click",async()=>{
+  const ta=$("#syncOut"),msg=$("#syncCopyMsg");let ok=false;
+  try{await navigator.clipboard.writeText(ta.value);ok=true;}catch(e){}
+  if(!ok){ta.focus();ta.select();try{ok=document.execCommand("copy");}catch(e){}}
+  msg.className="sync-msg "+(ok?"ok":"bad");
+  msg.textContent=ok?`복사했어요 (${ta.value.length.toLocaleString()}자). 다른 노트북에서 붙여 넣으세요.`:"자동 복사가 막혀 있어요. 코드 칸을 눌러 전체 선택(Ctrl+A) 후 복사하세요.";
+});
+$("#syncCheck").addEventListener("click",async()=>{
+  const msg=$("#syncInMsg"),pv=$("#syncPreview");pv.hidden=true;syncPending=null;
+  try{
+    const o=await syncDecode($("#syncIn").value);syncPending=o;
+    const t=syncSummary(o),when=new Date(o.t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    msg.className="sync-msg ok";msg.textContent="코드를 읽었어요.";
+    pv.innerHTML=`<div><b>${when}</b>에 내보낸 기록 · 푼 문제 ${t.n}개(${t.right}개 맞음) · 별표 ${t.stars}개 · 정주행 ${t.step?t.step+"/"+RUN.length+"단계":"시작 전"} · 모의고사 ${EX_LABEL[t.exam]||t.exam}</div><div>이 기기 기록과 <b>합칩니다</b>. 같은 문제를 양쪽에서 풀었으면 가져온 쪽 답을 씁니다.</div><div class="sync-row"><button class="btn primary" id="syncApply" type="button">가져와서 합치기</button></div>`;
+    pv.hidden=false;
+  }catch(e){msg.className="sync-msg bad";msg.textContent=e.message;}
+});
+$("#syncPreview").addEventListener("click",e=>{
+  if(!e.target.closest("#syncApply")||!syncPending) return;
+  syncMerge(syncPending);syncPending=null;
+  $("#syncPreview").innerHTML="<div>합쳤어요. 화면을 새로 불러옵니다…</div>";
+  setTimeout(()=>location.reload(),400);
+});
 
 /* ---------- init ---------- */
 applySet("all");
