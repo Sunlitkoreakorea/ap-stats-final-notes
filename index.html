@@ -497,6 +497,41 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
 @keyframes hitbox{0%,55%{box-shadow:0 0 0 3px var(--hl),0 0 0 9px var(--hl-soft)}100%{box-shadow:var(--shadow)}}
 @keyframes hith3{0%,55%{background:var(--hl)}100%{background:transparent}}
 @media (max-width:960px){.sx{padding-top:calc(14px + env(safe-area-inset-top,0px))}.sx-box{max-height:84vh}.sx-foot{display:none}}
+/* 정주행 */
+.run-top{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.run-head h2{font-size:1.7rem;font-weight:700;letter-spacing:-.025em;margin:4px 0 10px}
+.run-prog{display:flex;align-items:center;gap:12px}
+.run-prog .bar{flex:1}
+.run-prog .mono{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
+.run-toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.run-toc summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:.9rem}
+.run-toc[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.run-toc h4{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase;margin:12px 0 4px;font-weight:500}
+.run-toc-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:.88rem;color:var(--ink-2)}
+.run-toc-row:hover{background:var(--accent-bg)}
+.run-toc-row.cur{background:var(--hl-soft);color:var(--ink);font-weight:600}
+.run-toc-row .st{width:1.2em;text-align:center;font-family:var(--f-mono);color:var(--ink-3)}
+.run-toc-row.done .st{color:var(--ok)}
+.run-toc-row .num{font-family:var(--f-mono);font-size:.74rem;color:var(--ink-3);min-width:3.2em}
+.run-toc-row .t{flex:1}
+.run-toc-row .n{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3)}
+.run-toc-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-3);padding:10px 0 14px;margin-top:8px;border-top:1px solid var(--line)}
+#runNotes .callout{margin-bottom:14px}
+#runArt [data-go="practice"]{display:none}
+#runArt p:has(> [data-go="practice"]:only-child){display:none}
+.run-q{margin-top:6px;margin-bottom:16px}
+.run-qhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:22px 0 10px}
+.run-qhead h3{font-size:1.15rem;font-weight:700;margin-top:2px}
+.run-dots{display:flex;gap:5px;flex-wrap:wrap}
+.run-dots .qn{width:32px}
+.run-none{color:var(--ink-3);font-size:.9rem;margin:6px 0 16px}
+.run-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:18px}
+.run-nav .mono{font-size:.8rem;color:var(--ink-3)}
+@media (max-width:960px){.run-nav{bottom:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:12px}}
+.run-end{text-align:center;padding:40px 20px}
+.run-end h2{font-size:1.8rem;font-weight:700;margin:6px 0 10px}
+.run-end p{color:var(--ink-2)}
+.run-end .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 
 /* ---------- 일시정지 ---------- */
 .ex-wrap{position:relative}
@@ -523,6 +558,7 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
   <nav class="sb-nav" role="tablist" aria-label="섹션">
     <button class="tab" role="tab" id="tab-home" data-tab="home" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>홈</button>
     <p class="sb-label">학습</p>
+    <button class="tab" role="tab" id="tab-run" data-tab="run" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4l13 8-13 8z"/></svg>정주행<span class="badge" id="sbRun"></span></button>
     <button class="tab" role="tab" id="tab-learn" data-tab="learn" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3z"/><path d="M4 17a3 3 0 013-3h12"/></svg>개념 정리</button>
     <div class="sb-sub" role="group" aria-label="단원">
       <button class="unit" data-unit="samp" aria-pressed="true">Ch.3 자료 수집·표본추출</button>
@@ -564,7 +600,8 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
       <h1>기말고사까지,<br><span class="mk">한 문제씩.</span></h1>
       <p class="hero-sub" id="homeSub"></p>
       <div class="hero-cta">
-        <button class="btn lime" data-go="exam" id="homeExam">실전 모의고사 시작</button>
+        <button class="btn lime" data-go="run" id="homeRun">정주행 시작</button>
+        <button class="btn" data-go="exam" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" id="homeExam">실전 모의고사 시작</button>
         <button class="btn" data-go="practice" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" id="homePrac">문제 풀기</button>
       </div>
       <p class="hero-pen">CRD 그리는 거<br>기말고사 나온다!</p>
@@ -576,6 +613,27 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
 </section>
 
 
+
+<!-- ============ 정주행 ============ -->
+<section class="panel" id="panel-run" role="tabpanel" aria-labelledby="tab-run" hidden>
+  <div class="run-top">
+    <div class="run-head">
+      <p class="eyebrow" id="runEyebrow">정주행</p>
+      <h2 id="runTitle">정주행</h2>
+      <div class="run-prog"><div class="bar"><i id="runBar" style="width:0"></i></div><span class="mono" id="runCount"></span></div>
+    </div>
+    <details class="run-toc" id="runToc"><summary>전체 순서 보기</summary><div id="runTocList"></div><p class="run-toc-foot"><button class="btn ghost" id="runRestart" type="button">처음 단계로</button><span>푼 답은 문제 풀기 탭과 같이 저장돼요.</span></p></details>
+  </div>
+  <div id="runNotes"></div>
+  <div id="runArt"></div>
+  <div class="run-q" id="runQ" hidden>
+    <div class="run-qhead"><div><p class="eyebrow">프린트 문제</p><h3 id="runQTitle"></h3></div><div class="run-dots" id="runDots"></div></div>
+    <div id="runQBody"></div>
+  </div>
+  <p class="run-none" id="runNone" hidden>이 개념에는 프린트 문제가 없어요. 읽고 다음 단계로 넘어가세요.</p>
+  <div id="runEnd" hidden></div>
+  <div class="run-nav" id="runNav"><button class="btn" id="runPrev" type="button">← 이전 단계</button><span class="mono" id="runPos"></span><button class="btn primary" id="runNext" type="button">다음 단계 →</button></div>
+</section>
 
 <!-- ============ 개념 정리 ============ -->
 <section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn">
@@ -2474,8 +2532,38 @@ const Q=[
   model:`<ol class="steps"><li>60명에게 1–60 번호를 붙인다.</li><li>random digit table(또는 이름표 섞어 뽑기)로 서로 다른 번호 30개를 뽑아 Group 1, 나머지 30명은 Group 2.</li><li>Group 1: 클래식 음악을 들으며 공부 / Group 2: 음악 없이 공부. 공부 시간·장소·자료는 같게.</li><li>같은 시험을 보고 두 그룹의 평균 시험 점수를 비교한다.</li></ol><p style="margin-top:8px">도식은 <b>실험 설계도</b> 탭의 "클래식 음악" 시나리오에서 확인하세요.</p>`}
 ];
 
+/* 정주행에 넣는 프린트 문제 (자체 제작 확인 문제·응용·변형은 뺌). 키 = 단원:섹션 번호 */
+const RUN_PRINT={
+ "prob:1":["lln-1","lln-2","lln-3","lln-4"],
+ "prob:2":["ps1-1","ps1-2","ps1-3","ps1-4","ps1-5","ps1-6","ps1-7"],
+ "cond:3":["c-5","c-6","c-7"],
+ "cond:3-1":["i-5","i-6"],
+ "cond:3-2":["b-1","b-3"],
+ "cond:4":["mh-1","mh-3"],
+ "rv:2-3":["rv-7","rv-9","rv-10"],
+ "rv:2-4":["v-1","v-2","v-3","v-4"],
+ "rv:2-5":["v-6","v-7","v-8","v-9","v-10","v-11","v-12","v-13","v-14"],
+ "bin:3-2":["bn-8","bn-9"],
+ "bin:CZ":["g-13"],
+ "bin:3-3":["g-1","g-2","g-3","g-4","g-5","g-6","g-7","g-8","g-9","g-10"],
+ "bin:PS2":["ps2-1","ps2-2","ps2-3","ps2-4","ps2-5","ps2-6","ps2-7","ps2-8","ps2-9","ps2-10"],
+ "norm:5-2":["n-1","n-2","n-3","n-4","n-5","n-6","n-7","n-8","n-9","n-10"],
+ "norm:5-3":["na-1","na-2","na-3","na-4","na-7","na-8","na-9"],
+ "clt:5-5":["cl-8","cl-9","cl-10"],
+ "clt:5-7":["cl-15","cl-16","cl-18","cl-19","cl-20","cl-21"],
+ "clt:5-8":["cl-25","cl-26","cl-27","cl-30"],
+ "clt:5-9":["m-1","m-2","m-3","m-4"],
+ "clt:5-10":["m-10","m-12","m-13","m-15","m-16"],
+ "clt:AX":["ax-1","ax-2","ax-3","ax-4","ax-5","ax-6","ax-7","ax-8","ax-9","ax-10"],
+ "exp:P1":["p1-a","p1-b","p1-c"]
+};
+const RUN_IDS=new Set(Object.values(RUN_PRINT).flat());
+let RUN=[], runCur=null, runPrev={set:"all",id:null};
+store.run=Object.assign({i:0,seen:{}},store.run||{});
+
 const SETS=[
  {key:"all",label:"전체",fn:()=>true},
+ {key:"print",label:"프린트 문제만",fn:q=>RUN_IDS.has(q.id)},
  {key:"samp",label:"Ch.3 표본추출",fn:q=>q.unit==="samp"},
  {key:"sampapp",label:"추출법 적용 (중간 필출)",fn:q=>q.set==="samp-app"},
  {key:"exp",label:"실험 설계",fn:q=>q.unit==="exp"},
@@ -2603,10 +2691,11 @@ function renderQ(){
         ${!rec&&q.type==="open"&&!q._reveal?`<button class="btn" id="qReveal">모범 답안 보기</button>`:""}
         ${rec?`<button class="btn ghost" id="qRetry">다시 풀기</button>`:""}
       </div>
-      <button class="btn primary" id="qNext" ${idx===list.length-1?"disabled":""}>다음 →</button>
+      ${curSet==="run"&&idx===list.length-1?`<button class="btn primary" id="qNext">다음 단계 →</button>`:`<button class="btn primary" id="qNext" ${idx===list.length-1?"disabled":""}>다음 →</button>`}
     </div>
   </article>`;
-  const ni=$("#numIn"); if(ni&&!rec) ni.focus({preventScroll:true});
+  const ni=$("#numIn"); if(ni&&!rec&&curSet!=="run") ni.focus({preventScroll:true});
+  if(curSet==="run") runAfterQ();
 }
 function record(q,given,ok){
   store.answers[q.id]={status:ok?"right":"wrong",given:given};
@@ -2634,7 +2723,7 @@ $("#qarea").addEventListener("click",e=>{
   const tf=t.closest("[data-tf]"); if(tf&&!tf.disabled){const v=tf.dataset.tf==="true"; record(q,v,v===q.answer); return;}
   if(t.closest("#numGo")){checkNum(); return;}
   if(t.closest("#qPrev")){go(idx-1);return;}
-  if(t.closest("#qNext")){go(idx+1);return;}
+  if(t.closest("#qNext")){if(curSet==="run"&&idx===list.length-1){runGo(store.run.i+1);return;} go(idx+1);return;}
   if(t.closest("#qHint")){hintOn=true;renderQ();return;}
   if(t.closest("#qReveal")){const ta=$("#openIn"); q._draft=ta?ta.value:""; q._reveal=true; renderQ(); const t2=$("#openIn"); if(t2) t2.value=q._draft; return;}
   const self=t.closest("[data-self]"); if(self){const ta=$("#openIn"); q._reveal=false; record(q,ta?ta.value:"",self.dataset.self==="right"); return;}
@@ -2661,10 +2750,11 @@ $("#resetAll").addEventListener("click",e=>{
 });
 
 /* ---------- tabs ---------- */
-const TABS=["home","learn","practice","exam","diagram","cards"];
+const TABS=["home","run","learn","practice","exam","diagram","cards"];
 const UNITK=["samp","exp","prob","cond","rv","bin","norm","clt"];
 function showTab(name,push){
   if(!TABS.includes(name)) name="home";
+  if(name!=="run") runRelease();
   $$(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===name));
   TABS.forEach(n=>{$("#panel-"+n).hidden=n!==name;});
   store.tab=name; save();
@@ -2672,6 +2762,7 @@ function showTab(name,push){
   if(name==="learn") drawLLN();
   if(name==="exam") exRender();
   if(name==="home") renderShellStats();
+  if(name==="run") runRender();
   document.body.classList.remove("nav-open");
   window.scrollTo({top:0});
 }
@@ -3550,6 +3641,7 @@ function renderHome(){
   if(ex.phase==="solve"){exLabel=exDone()+" / "+EXAM.length;exBtn="모의고사 이어서 풀기";sub=`${ex.paused?"모의고사가 일시정지돼 있어요.":"모의고사를 풀던 중이에요."} ${exDone()} / ${EXAM.length}문항 답함.`;}
   else if(ex.phase==="marked"||ex.phase==="graded"){exLabel=ex.phase==="graded"?g.ok+" / "+exMC.length:"제출함";exBtn="모의고사 결과 보기";sub=ex.phase==="graded"?`최근 모의고사 ${g.ok} / ${exMC.length} (${Math.round(g.ok/exMC.length*100)}%). 틀린 문제 해설을 복습해 보세요.`:"모의고사를 제출했어요. OMR 답안지를 확인하고 채점해 보세요.";}
   $("#homeSub").textContent=sub;$("#homeExam").textContent=exBtn;
+  const rs=runStats();$("#homeRun").textContent=rs.started?`정주행 이어서 · ${Math.min(store.run.i+1,RUN.length)}/${RUN.length}단계`:"정주행 시작";
   $("#homeTiles").innerHTML=`
     <div class="tile"><span class="k">푼 문제</span><b>${done}<small> / ${Q.length}</small></b><div class="bar"><i style="width:${done/Q.length*100}%"></i></div></div>
     <div class="tile"><span class="k">정답률</span><b>${pct}<small>%</small></b><span class="k">${done?right+"개 맞음":"아직 푼 문제가 없어요"}</span></div>
@@ -3563,6 +3655,7 @@ function renderHome(){
 function renderSb(){
   const a=store.answers,done=Q.filter(q=>a[q.id]).length;
   const sp=$("#sbPrac");if(sp)sp.textContent=done+"/"+Q.length;
+  const sr=$("#sbRun");if(sr){const rs=runStats();sr.textContent=rs.doneSteps+"/"+RUN.length;}
   const se=$("#sbExam");if(se)se.textContent=ex.phase==="solve"?exDone()+"/"+EXAM.length:(ex.phase==="graded"?exGradeAll().ok+"/"+exMC.length:"OMR");
   const pr=$("#sbProg");if(pr)pr.innerHTML=`<div style="display:flex;justify-content:space-between"><span>연습 진행</span><span class="mono">${Math.round(done/Q.length*100)}%</span></div><div class="bar"><i style="width:${done/Q.length*100}%"></i></div>`;
 }
@@ -3909,6 +4002,108 @@ document.addEventListener("keydown",e=>{
   if(e.key==="/"&&$("#sx").hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();sxOpen();}
 });
 try{if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))$("#sxKbd").textContent="⌘ K";}catch(e){}
+
+/* ---------- 정주행: 개념 섹션 하나 → 그 섹션의 프린트 문제 → 다음 섹션 ---------- */
+const UNIT_NAME={samp:"Ch.3 자료 수집·표본추출",exp:"실험 설계",prob:"Ch.4 확률 기초",cond:"Ch.4 조건부·베이즈·몬티홀",rv:"Ch.4 확률변수·기댓값·분산",bin:"Ch.4 확률 모형·이항·기하",norm:"Ch.5 정규분포·정규근사",clt:"Ch.5 표본분포·CLT·비율·평균"};
+function runBuild(){
+  const byId=new Map(Q.map(q=>[q.id,q]));
+  RUN=[];
+  UNITK.forEach(u=>{
+    const box=$("#unit-"+u); if(!box) return;
+    const notes=[...box.children].filter(c=>c.classList.contains("callout"));
+    [...box.children].filter(c=>c.matches("article.sec")).forEach((art,k)=>{
+      const num=(art.querySelector(".sec-head .num")||{}).textContent||"";
+      const h2=art.querySelector(".sec-head h2");
+      const title=h2?(h2.childNodes[0]&&h2.childNodes[0].nodeType===3?h2.childNodes[0].textContent:h2.textContent).trim():"";
+      const key=u+":"+num.trim();
+      const qs=(RUN_PRINT[key]||[]).map(id=>byId.get(id)).filter(Boolean);
+      RUN.push({u,key,num:num.trim(),title,art,ph:null,notes:k===0?notes:[],qs});
+    });
+  });
+}
+function runStepDone(s){return !!store.run.seen[s.key]&&s.qs.every(q=>store.answers[q.id]);}
+function runStats(){
+  const all=RUN.flatMap(s=>s.qs), ans=all.filter(q=>store.answers[q.id]);
+  return {doneSteps:RUN.filter(runStepDone).length,total:all.length,ans:ans.length,
+    right:ans.filter(q=>store.answers[q.id].status==="right").length,
+    started:Object.keys(store.run.seen).length>0};
+}
+function runRelease(){
+  if(runCur===null) return;
+  const s=RUN[runCur];
+  if(s&&s.ph) s.ph.after(s.art);
+  const qa=$("#qarea"), home=$(".prac");
+  if(qa&&home&&qa.parentNode!==home) home.appendChild(qa);
+  runCur=null;
+  if(curSet==="run") applySet(runPrev.set,runPrev.id);
+}
+function runRender(){
+  runRelease();
+  if(!RUN.length) runBuild();
+  const N=RUN.length, i=Math.max(0,Math.min(store.run.i|0,N));
+  store.run.i=i;
+  const end=i===N;
+  $("#runEnd").hidden=!end; $("#runQ").hidden=true; $("#runNone").hidden=true;
+  $("#runNotes").innerHTML=""; $("#runArt").innerHTML="";
+  $("#runPrev").disabled=i===0;
+  $("#runNext").hidden=end;
+  $("#runPos").textContent=end?"완료":`${i+1} / ${N}`;
+  if(end){
+    const st=runStats();
+    $("#runEyebrow").textContent="정주행";
+    $("#runTitle").textContent="정주행 끝!";
+    $("#runEnd").innerHTML=`<div class="sec run-end"><p class="eyebrow">ALL ${N} STEPS</p><h2>개념 ${N}개를 다 봤어요</h2><p>프린트 문제 ${st.ans} / ${st.total}개 풀이 · ${st.right}개 맞음${st.ans?` (${Math.round(st.right/st.ans*100)}%)`:""}</p><div class="acts"><button class="btn primary" data-go="practice" data-filter="wrong">틀린 문제 복습</button><button class="btn" data-go="practice" data-filter="print">프린트 문제 모아 풀기</button><button class="btn" data-go="exam">실전 모의고사</button><button class="btn ghost" id="runAgain" type="button">처음부터 다시</button></div></div>`;
+    save(); runMeta(); return;
+  }
+  const s=RUN[i];
+  store.run.seen[s.key]=1; save();
+  $("#runEyebrow").textContent=`정주행 · ${UNIT_NAME[s.u]||""}`;
+  $("#runTitle").textContent=(s.num&&!/^[A-Z]/.test(s.num)?s.num+" ":"")+s.title;
+  s.notes.forEach(n=>{const c=n.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));$("#runNotes").appendChild(c);});
+  if(!s.ph){s.ph=document.createElement("span");s.ph.hidden=true;s.art.before(s.ph);}
+  $("#runArt").appendChild(s.art);
+  runCur=i;
+  showUnit(s.u);
+  if(s.qs.length){
+    if(curSet!=="run") runPrev={set:curSet,id:list[idx]?list[idx].id:null};
+    curSet="run"; list=s.qs.slice(); hintOn=false;
+    const k=list.findIndex(q=>!store.answers[q.id]); idx=k<0?0:k;
+    $("#runQTitle").textContent=`이 개념의 프린트 문제 ${s.qs.length}개`;
+    $("#runQBody").appendChild($("#qarea"));
+    $("#runQ").hidden=false;
+    renderQ();
+  }else{
+    $("#runNone").hidden=false;
+  }
+  runMeta();
+}
+function runAfterQ(){
+  const s=RUN[runCur]; if(!s) return;
+  $("#runDots").innerHTML=list.map((q,k)=>{const st=store.answers[q.id]?store.answers[q.id].status:"";return `<button class="qn ${st} ${k===idx?"cur":""}" data-ri="${k}" type="button" aria-label="${k+1}번 문제">${k+1}</button>`;}).join("");
+  runMeta();
+}
+function runMeta(){
+  const st=runStats(), N=RUN.length;
+  $("#runBar").style.width=(N?st.doneSteps/N*100:0)+"%";
+  $("#runCount").textContent=`${st.doneSteps}/${N} 단계 완료 · 프린트 문제 ${st.ans}/${st.total}`;
+  let html="", lastU="";
+  RUN.forEach((s,k)=>{
+    if(s.u!==lastU){html+=`<h4>${UNIT_NAME[s.u]}</h4>`;lastU=s.u;}
+    const done=runStepDone(s), cur=k===store.run.i;
+    const d=s.qs.filter(q=>store.answers[q.id]).length;
+    html+=`<button class="run-toc-row ${done?"done":""} ${cur?"cur":""}" data-rs="${k}" type="button"><span class="st">${done?"✓":cur?"▸":store.run.seen[s.key]?"·":""}</span><span class="num">${esc(s.num)}</span><span class="t">${esc(s.title)}</span><span class="n">${s.qs.length?d+"/"+s.qs.length:""}</span></button>`;
+  });
+  $("#runTocList").innerHTML=html;
+  renderSb();
+}
+function runGo(i){store.run.i=i;save();runRender();window.scrollTo({top:0});}
+$("#runPrev").addEventListener("click",()=>runGo(store.run.i-1));
+$("#runNext").addEventListener("click",()=>runGo(store.run.i+1));
+$("#runTocList").addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(b){$("#runToc").open=false;runGo(+b.dataset.rs);}});
+$("#runDots").addEventListener("click",e=>{const b=e.target.closest("[data-ri]");if(b)go(+b.dataset.ri);});
+$("#runRestart").addEventListener("click",()=>{$("#runToc").open=false;runGo(0);});
+$("#runEnd").addEventListener("click",e=>{if(e.target.closest("#runAgain")){store.run.seen={};runGo(0);}});
+runBuild();
 
 /* ---------- init ---------- */
 applySet("all");
