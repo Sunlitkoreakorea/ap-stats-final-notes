@@ -4005,10 +4005,11 @@ try{if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))$("#sxKbd
 
 /* ---------- 정주행: 개념 섹션 하나 → 그 섹션의 프린트 문제 → 다음 섹션 ---------- */
 const UNIT_NAME={samp:"Ch.3 자료 수집·표본추출",exp:"실험 설계",prob:"Ch.4 확률 기초",cond:"Ch.4 조건부·베이즈·몬티홀",rv:"Ch.4 확률변수·기댓값·분산",bin:"Ch.4 확률 모형·이항·기하",norm:"Ch.5 정규분포·정규근사",clt:"Ch.5 표본분포·CLT·비율·평균"};
+const RUN_UNITS=UNITK.filter(u=>u!=="samp"); /* 기말 시험범위: 실험 설계(2 Planning and Conducting Experiments)부터 */
 function runBuild(){
   const byId=new Map(Q.map(q=>[q.id,q]));
   RUN=[];
-  UNITK.forEach(u=>{
+  RUN_UNITS.forEach(u=>{
     const box=$("#unit-"+u); if(!box) return;
     const notes=[...box.children].filter(c=>c.classList.contains("callout"));
     [...box.children].filter(c=>c.matches("article.sec")).forEach((art,k)=>{
@@ -4020,6 +4021,8 @@ function runBuild(){
       RUN.push({u,key,num:num.trim(),title,art,ph:null,notes:k===0?notes:[],qs});
     });
   });
+  const at=store.run.key?RUN.findIndex(s=>s.key===store.run.key):-1;
+  if(at>=0) store.run.i=at;
 }
 function runStepDone(s){return !!store.run.seen[s.key]&&s.qs.every(q=>store.answers[q.id]);}
 function runStats(){
@@ -4056,7 +4059,7 @@ function runRender(){
     save(); runMeta(); return;
   }
   const s=RUN[i];
-  store.run.seen[s.key]=1; save();
+  store.run.seen[s.key]=1; store.run.key=s.key; save();
   $("#runEyebrow").textContent=`정주행 · ${UNIT_NAME[s.u]||""}`;
   $("#runTitle").textContent=(s.num&&!/^[A-Z]/.test(s.num)?s.num+" ":"")+s.title;
   s.notes.forEach(n=>{const c=n.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));$("#runNotes").appendChild(c);});
