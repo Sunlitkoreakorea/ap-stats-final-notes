@@ -2532,6 +2532,124 @@ const Q=[
   model:`<ol class="steps"><li>60명에게 1–60 번호를 붙인다.</li><li>random digit table(또는 이름표 섞어 뽑기)로 서로 다른 번호 30개를 뽑아 Group 1, 나머지 30명은 Group 2.</li><li>Group 1: 클래식 음악을 들으며 공부 / Group 2: 음악 없이 공부. 공부 시간·장소·자료는 같게.</li><li>같은 시험을 보고 두 그룹의 평균 시험 점수를 비교한다.</li></ol><p style="margin-top:8px">도식은 <b>실험 설계도</b> 탭의 "클래식 음악" 시나리오에서 확인하세요.</p>`}
 ];
 
+/* 프린트 문제 영어판 (문제·보기만. 해설·힌트는 한국어 그대로). 보기 순서는 한국어판과 같아야 함 */
+const PA=x=>R("P("+M("A")+") = "+x), PB=x=>R("P("+M("B")+") = "+x);
+const R4=" (Round to 4 decimal places.)", R3=" (Round to 3 decimal places.)", R2=" (Round to 2 decimal places.)";
+const BGN=["Binomial","Geometric","Neither"];
+const Q_EN={
+ "lln-1":{q:`A probability of 0.50 means that exactly half of the outcomes will be successes.`},
+ "lln-2":{q:`An event with a very low probability cannot happen.`},
+ "lln-3":{q:`If a fair coin has landed heads five times in a row, tails is more likely on the next toss.`},
+ "lln-4":{q:`A larger sample always gives a relative frequency closer to the true probability.`},
+ "ps1-1":{q:`If ${PA("0.25")} and ${PB("0.9")}, what is the <b>smallest possible value</b> of ${R("P("+M("A")+"∩"+M("B")+")")}?`,choices:["0","0.15","0.225","0.25"]},
+ "ps1-2":{q:`If ${PA(F(1,2))}, ${PB(F(2,3))}, and ${R("P("+M("A")+"<sup>c</sup>∩"+M("B")+"<sup>c</sup>) = "+F(1,5))}, find ${R("P("+M("A")+" ∪ "+M("B")+"<sup>c</sup>)")}.`},
+ "ps1-3":{q:`A sample of 4 teachers is selected <b>without replacement</b> from 12 math teachers, 10 science teachers, and 8 English teachers. Of all possible samples, how many include <b>at least one teacher from each subject</b>?`},
+ "ps1-4":{q:`Let ${M("A")} and ${M("B")} be the events that KTX trains A and B arrive on time. If ${PA("0.9")}, ${PB("0.85")}, and ${R("P("+M("A")+"∩"+M("B")+") = 0.8")}, what is the probability that <b>at least one</b> train arrives on time?`},
+ "ps1-5":{q:`A fair coin is tossed repeatedly. What is the probability that the <b>third head</b> occurs on exactly the ${M("n")}th toss? (${R(M("n")+" ≥ 3")})`},
+ "ps1-6":{q:`An urn contains 3 red, 2 green, and 1 yellow ball. Three balls are drawn without replacement. What is the probability that <b>at least one color is missing</b> from the draw?`},
+ "ps1-7":{q:`There are ${M("n")} white, ${M("n")} black, and ${M("n")} red counters, and the counters of each color are numbered 1 to ${M("n")}. Two counters are drawn without replacement. What is the probability that they are <b>the same color or have the same number</b>?`},
+ "c-5":{q:`A box contains 20 fuses, 5 of which are defective. Three fuses are selected <b>without replacement</b>. What is the probability that all three are defective?`,src:"Problem 1 · Fuses"},
+ "c-6":{q:`A drawer contains 4 black, 6 brown, and 8 olive socks (18 in total). Two socks are chosen at random. What is the probability that they are <b>the same color</b>?`,src:"Problem 2(a) · Socks"},
+ "c-7":{q:`(Same drawer) <b>Given that</b> the two socks are the same color, what is the probability that both are olive?`,src:"Problem 2(b) · Socks"},
+ "i-5":{q:`Events A and B are independent with ${PA("0.4")} and ${PB("0.3")}. What is the probability that <b>at least one</b> of them occurs?`},
+ "i-6":{q:`A card is drawn at random from a standard 52-card deck and <b>replaced</b>; this is done 5 times independently. Given that the ace of spades was drawn <b>at least 4 times</b>, what is the probability that it was drawn <b>exactly 4 times</b>?`,src:"Problem 4 · Cards"},
+ "b-1":{q:`1% of a population has a disease. The test is positive for 95% of people who have the disease (sensitivity) and also for 8% of people who do not (false positive rate). If a person tests positive, what is the probability that the person <b>actually has the disease</b>?`,src:"Problem 4 · Disease test"},
+ "b-3":{q:`50% of emails go to the Primary folder, 30% to Promotions, and 20% to Spam. The word "free" appears in 2% of Primary, 40% of Promotions, and 70% of Spam emails. A randomly chosen email contains "free". What is the probability that it is in the <b>Spam folder</b>?`,src:"Problem 5 · Email"},
+ "mh-1":{q:`There are 3 doors: a Lamborghini is behind one and pencils are behind the other two. You pick door 1. The host, who knows where the car is, opens door 2 and shows a pencil. If you <b>switch to door 3</b>, what is the probability that you win the car?`,src:"Monty Hall · Basic"},
+ "mh-3":{q:`There are 10 doors: Lamborghinis are behind 3 of them and pencils behind the other 7 (the cars are placed at random). You pick door 1. The host, who knows where the cars are, opens one of the remaining doors <b>that hides a pencil</b>, each equally likely, and shows a pencil behind door 2. What is the probability that a car is behind <b>door 8</b>?`,src:"Monty Hall · 10 doors, 3 cars"},
+ "rv-7":{q:`The number of oranges X on a tree has this distribution: 25 (0.1), 30 (0.4), 35 (0.3), 40 (0.2). How many oranges do you expect on a tree on average? (E(X))`,src:"Problem 1 · Oranges"},
+ "rv-9":{q:`A bag contains 3 red, 2 blue, and 5 white marbles. Two marbles are drawn <b>without replacement</b>. What is the probability of drawing <b>exactly one blue</b> marble?`,src:"Problem 2 · Carnival"},
+ "rv-10":{q:`(Same bag) You win $10 if both marbles are red, $3 if exactly one is blue, and $0 otherwise. It costs $2 to play. Let X be your net gain. Find E(X). (Fraction or decimal)`,src:"Problem 2 · Carnival"},
+ "v-1":{q:`The number of calls X a repair shop receives in an hour has this distribution: 0 (0.1), 1 (0.3), 2 (0.4), 3 (0.2). How many calls can the shop expect per hour?`,src:"Problem 3 · Repair calls"},
+ "v-2":{q:`(Same distribution) Find the <b>standard deviation</b> of the number of calls X.`,src:"Problem 3 · Repair calls"},
+ "v-3":{q:`The number of red lights X on a commute has this distribution: 0 (0.05), 1 (0.25), 2 (0.35), 3 (0.15), 4 (0.15), 5 (0.05). How many red lights should you expect on an average day?`,src:"Problem 4 · Red lights"},
+ "v-4":{q:`(Same distribution) Find the <b>standard deviation</b> of the number of red lights X.${R2}`,src:"Problem 4 · Red lights"},
+ "v-6":{q:`In Game 1 the number of tokens X is 0 (0.5), 1 (0.3), 2 (0.2). Find the <b>standard deviation</b> of X.${R3}`,src:"Problem 5 · Arcade"},
+ "v-7":{q:`In Game 1 the tokens X are 0 (0.5), 1 (0.3), 2 (0.2); in Game 2 the tokens Y are 1 (0.4), 2 (0.6). The games are independent. Find the <b>variance</b> σ<sub>S</sub>² of the total S = X + Y.`,src:"Problem 5 · Arcade"},
+ "v-8":{q:`X has mean 80 and SD 12. Find the mean of <b>X − 20</b>.`},
+ "v-9":{q:`Y has mean 12 and SD 3. Find the standard deviation of <b>0.5Y</b>.`},
+ "v-10":{q:`X (mean 80, SD 12) and Y (mean 12, SD 3) are independent. Find the standard deviation of <b>X + Y</b>.${R2}`},
+ "v-11":{q:`X (mean 80, SD 12) and Y (mean 12, SD 3) are independent. Find the mean and standard deviation of <b>X − Y</b>.`},
+ "v-12":{q:`Y has mean 12 and SD 3, and Y₁ and Y₂ are two <b>independent</b> values with the same distribution as Y. Find the standard deviation of Y₁ + Y₂.`},
+ "v-13":{q:`Two independent spinners: the base score X is 1 (0.7) or 2 (0.3), and the multiplier Y is 2 (0.5) or 3 (0.5). Find the expected value of the final score XY.`,src:"Problem 7 · Spinners"},
+ "v-14":{q:`(Same spinners) Find the <b>standard deviation</b> of the final score XY.${R3}`,src:"Problem 7 · Spinners"},
+ "bn-8":{q:`A basketball player makes 70% of her free throws. If she shoots 10 free throws, what is the probability that she makes <b>at most 3</b>?${R4}`,src:"Problem 8 · Free throws"},
+ "bn-9":{q:`A student guesses on all 6 multiple-choice questions, each with 4 choices. What is the probability of getting <b>exactly 1</b> correct?${R3}`,src:"Problem 9 · Guessing"},
+ "g-13":{q:`Find the value of Σ<sub>k=1</sub><sup>100</sup> (k² + k) · <sub>100</sub>C<sub>k</sub> (1/4)<sup>k</sup>(3/4)<sup>100−k</sup>.`},
+ "g-1":{q:`A basketball player makes 60% of her free throws. What is the probability that her first made free throw is on her <b>4th attempt</b>?`,src:"Problem 10 · Free throws"},
+ "g-2":{q:`A help-desk agent solves the problem on each call with probability 1/3, independently. What is the probability that the first solved call is the <b>third call</b>?`,src:"Problem 11 · Help desk"},
+ "g-3":{q:`(Same agent) What is the probability that it takes <b>at least 4 calls</b> to solve a problem?`,src:"Problem 11 · Help desk"},
+ "g-4":{q:`You roll a die until you get a 6. What is the probability that the first 6 comes on the <b>5th roll</b>?${R4}`,src:"Problem 12 · Die"},
+ "g-5":{q:`(Same game) What is the probability that it takes <b>more than 3</b> rolls?`,src:"Problem 12 · Die"},
+ "g-6":{q:`(Same game) Find the <b>expected</b> number of rolls.`,src:"Problem 12 · Die"},
+ "g-7":{q:`(Same game) Find the <b>standard deviation</b> of the number of rolls.${R2}`,src:"Problem 12 · Die"},
+ "g-8":{q:`A very large shipment has a 3% defect rate. 20 items are chosen at random. The number of defective items is:`,choices:BGN},
+ "g-9":{q:`Cards are drawn from a standard deck <b>without replacement</b> until the first ace appears. The number of cards drawn is:`,choices:BGN},
+ "g-10":{q:`Each customer agrees to take a survey with probability 0.4. The number of customers asked until one agrees is:`,choices:BGN},
+ "ps2-1":{q:`A fair coin is tossed 5 times. What is the probability of getting exactly 3 heads?`},
+ "ps2-2":{q:`A fair coin is tossed 6 times in a row. What is the probability of getting 3 heads and 3 tails?`},
+ "ps2-3":{q:`Two fair dice are rolled 3 times (independently), and each time the sum is recorded. What is the probability that the sum is 7 on exactly one of the three rolls?${R4}`},
+ "ps2-4":{q:`A die is rolled 7 times. What is the probability of getting exactly four 6s?${R4}`},
+ "ps2-5":{q:`In a family with exactly 4 children, each child is equally likely to be a boy or a girl, independently. What is the probability that the family has exactly 2 boys?`},
+ "ps2-6":{q:`A fair coin is tossed 4 times. What is the probability of getting at least 2 heads?`},
+ "ps2-7":{q:`During the fall (starting October 1), the probability of a thunderstorm on any given day is 0.05, independently from day to day. What is the probability that the first thunderstorm occurs on October 15?${R4}`},
+ "ps2-8":{q:`An urn contains 3 white and 3 black balls. A ball is drawn and replaced, and this is repeated. What is the probability that exactly 2 of the first 4 balls drawn are white?`},
+ "ps2-9":{q:`A fair coin is tossed. What is the probability that the first head appears on the fourth toss?`},
+ "ps2-10":{q:`A coin is tossed until three heads have appeared. What is the probability that this takes exactly 6 tosses and that the 5th toss, as well as the 6th, is a head?`},
+ "n-1":{q:`If X ~ N(100, 15²), find P(X = 100).`},
+ "n-2":{q:`If X ~ N(100, 15²), find P(85 ≤ X ≤ 130).${R4}`},
+ "n-3":{q:`If X ~ N(100, 15²), find P(X ≤ 120).${R4}`},
+ "n-4":{q:`If X ~ N(100, 15²), find P(X > 130).${R4}`},
+ "n-5":{q:`If X ~ N(100, 15²), find P(X < 70 or X > 115).${R4}`},
+ "n-6":{q:`If X ~ N(100, 15²), find P(|X − 100| < 10).${R4}`},
+ "n-7":{q:`The time T to finish a puzzle is N(12, 3²) minutes. What is the probability that it takes less than 9 minutes?${R4}`},
+ "n-8":{q:`If T ~ N(12, 3²), what is the probability that it takes between 10 and 15 minutes?${R4}`},
+ "n-9":{q:`If T ~ N(12, 3²), what is the probability that it takes more than 18 minutes?${R4}`},
+ "n-10":{q:`If T ~ N(12, 3²), is a time of 18 minutes unusual?`,choices:["Yes. z = 2, so only about 2.3% of students take longer","No. 18 minutes is only 6 minutes from the mean","No. In a normal distribution every value is equally common","Cannot be determined"]},
+ "na-1":{q:`X ~ B(50, 0.5) can be approximated by a normal distribution.`},
+ "na-2":{q:`X ~ B(200, 0.03) can be approximated by a normal distribution.`},
+ "na-3":{q:`X ~ B(30, 0.8) can be approximated by a normal distribution.`},
+ "na-4":{q:`X ~ B(1000, 0.99) can be approximated by a normal distribution.`},
+ "na-7":{q:`A fair coin is tossed 100 times. Use a normal approximation to find the probability of getting 60 or more heads.${R4}`},
+ "na-8":{q:`A student guesses on all 100 multiple-choice questions, each with 5 choices. Use a normal approximation to find the probability of getting 25 or more correct.${R4}`},
+ "na-9":{q:`In a city, 45% of voters support a candidate. 400 voters are chosen at random. Use a normal approximation to find the probability that between 160 and 200 of them (inclusive) support the candidate.${R4}`},
+ "cl-8":{q:`Waiting times are strongly skewed to the right with μ = 8 minutes and σ = 6 minutes. If 36 customers are selected at random, what is the probability that their mean waiting time is more than 10 minutes?${R4}`},
+ "cl-9":{q:`The Central Limit Theorem says that the more data we collect, the closer the population itself gets to a normal distribution.`},
+ "cl-10":{q:`The sampling distribution of the sample mean can be normal even when the sample size is very small.`},
+ "cl-15":{q:`If p = 0.6 and n = 64, can the sampling distribution of p̂ be approximated by a normal distribution?`,choices:["Yes. np = 38.4 ≥ 10 and n(1 − p) = 25.6 ≥ 10","No. n is less than 100","No. n(1 − p) = 25.6 is less than 30","Cannot be determined"]},
+ "cl-16":{q:`If p = 0.6 and n = 64, find the standard deviation of p̂.${R4}`},
+ "cl-18":{q:`If p = 0.6 and n = 64, which best describes the shape of the sampling distribution of p̂?`,choices:["Approximately normal, N(0.6, 0.24/64), because np = 38.4 and n(1 − p) = 25.6 are both ≥ 10","Skewed left because p = 0.6 is greater than 0.5","Cannot be determined because n = 64 &lt; 100","Always skewed right because it is binomial"]},
+ "cl-19":{q:`If p = 0.6 and n = 64, find P(p̂ < 0.5). (Use √0.24 ≈ 0.49.)${R4}`},
+ "cl-20":{q:`With p = 0.6, if the sample size is increased to 400, what is the standard deviation of p̂?${R4}`},
+ "cl-21":{q:`If the sample size increases from 64 to 400, what happens to the standard deviation of p̂?`,choices:["It is multiplied by 0.4 (larger samples have less variability)","It becomes 6.25 times larger","It does not change (because p stays the same)","It is multiplied by 1/6.25"]},
+ "cl-25":{q:`With n₁ = 80, p₁ = 0.7, n₂ = 100, p₂ = 0.65, what are the four counts?`,choices:["56, 24, 65, 35 → all at least 10","56, 24, 70, 30 → all at least 10","56, 24, 65, 35 → not allowed because 24 is less than 30","52, 28, 65, 35 → all at least 10"]},
+ "cl-26":{q:`In Problem 10, find the standard deviation of p̂₁ − p̂₂.`},
+ "cl-27":{q:`In Problem 10, P(p̂₁ − p̂₂ > 0.15) = P(Z > z). Find z.${R2}`},
+ "cl-30":{q:`60% of people in the North (sample of 150) and 50% in the South (sample of 200) hold an opinion. What is the probability that the North's sample proportion is lower than the South's?${R4}`},
+ "m-1":{q:`Heights of adult women are N(161.5, 6²) cm. If one woman is chosen at random, what is the probability that she is taller than 166 cm?${R4}`},
+ "m-2":{q:`Heights of adult women are N(161.5, 6²) cm. If 9 women are chosen at random, what is the probability that their mean height is less than 159 cm?${R4}`},
+ "m-3":{q:`Café spending is skewed to the right with μ = 45 and σ = 28. What is the probability that the mean of a sample of 49 customers is more than 41?${R4}`},
+ "m-4":{q:`The population standard deviation is σ = 18. What is the smallest sample size for which σ(X̄) ≤ 2?`},
+ "m-10":{q:`Homework times are skewed to the right for both juniors (μ = 5, σ = 1.8, n = 36) and seniors (μ = 4.2, σ = 2.8, n = 49). What is the probability that the juniors' sample mean is lower than the seniors' sample mean?${R4}`},
+ "m-12":{q:`IQ scores at East State are N(130, 8²). What is the probability that one randomly chosen student has an IQ of 125 or higher?${R4}`},
+ "m-13":{q:`East ~ N(130, 8²) and West ~ N(120, 10²). One student is chosen from each school. What is the probability that the East student's IQ is at least 5 points higher than the West student's?${R4}`},
+ "m-15":{q:`West ~ N(120, 10²). If 3 students are chosen, what is the probability that their mean IQ is 125 or higher?${R4}`},
+ "m-16":{q:`3 students are chosen from East and 3 from West. What is the probability that the East mean is at least 5 points higher than the West mean?${R4}`},
+ "ax-1":{q:`If P(A ∪ B) = 3/4, P(A) = 1/2, and P(B) = 5/12, find P(A ∩ B).`},
+ "ax-2":{q:`X ~ B(n, 2/3) and the standard deviation of X is 4. Find n + E(X).`},
+ "ax-3":{q:`X takes the values −3k, −2k, −k, k, 2k, 3k with probabilities a², b, a, a, b, a², respectively (k &gt; 0). If 1 ≤ Var(X) ≤ σ_X, find the maximum value of k².`},
+ "ax-4":{q:`A game costs $10. You roll a die: a 6 pays $50; otherwise you roll again, and a 6 on the second roll pays $10. Find the expected net gain.${R2.replace("places.)","places, in dollars.)")}`},
+ "ax-5":{q:`For the same game, find the standard deviation of the net gain.${R2.replace("places.)","places, in dollars.)")}`},
+ "ax-6":{q:`If you play the game 5 times, find the standard deviation of your mean net gain.${R2.replace("places.)","places, in dollars.)")}`},
+ "ax-7":{q:`If 100 people play the game, what is the probability that the operator makes a profit?${R2}`},
+ "ax-8":{q:`7% of borrowers default on their loans. For 200 loans, find the standard deviation of the proportion that default.${R4}`},
+ "ax-9":{q:`7% of borrowers default on their loans. For 200 loans, what is the probability that more than 10% default?${R4}`},
+ "ax-10":{q:`For the loan problem (p = 0.07, n = 200), state the assumptions and conditions for using a normal model, and explain whether they are met.`,src:"Additional 5(b)"},
+ "p1-a":{q:`A researcher recruits 60 high school students to see whether listening to classical music while studying raises test scores. Which best describes the <b>treatments</b>?`,choices:["Listening to classical music","Test scores","Studying with classical music / studying with no music","The 60 high school students"]},
+ "p1-b":{q:`Which statement about <b>blinding</b> in this experiment is correct?`,choices:["Both subject blinding and double-blinding are possible","Subjects cannot be blinded, but double-blinding is possible","Subjects cannot be blinded, so double-blinding is impossible; however, the graders can be kept unaware of the groups","Blinding is not relevant to this experiment"]},
+ "p1-c":{q:`Name at least two possible confounding variables in this experiment, and explain in one line how to prevent them.`}
+};
+
 /* 정주행에 넣는 프린트 문제 (자체 제작 확인 문제·응용·변형은 뺌). 키 = 단원:섹션 번호 */
 const RUN_PRINT={
  "prob:1":["lln-1","lln-2","lln-3","lln-4"],
@@ -2647,11 +2765,12 @@ function renderQ(){
     return;
   }
   const q=list[idx], rec=store.answers[q.id];
+  const hasEn=!!Q_EN[q.id], en=hasEn&&store.lang!=="ko"?Q_EN[q.id]:null, qChoices=en&&en.choices?en.choices:q.choices;
   const unitLabel={prob:"Ch.4 확률 기초",cond:"Ch.4 조건부",rv:"Ch.4 확률변수",bin:"Ch.4 이항·기하",norm:"Ch.5 정규분포",clt:"Ch.5 표본분포·CLT",exp:"실험 설계",samp:"Ch.3 표본추출"}[q.unit];
   const typeLabel={mc:"객관식",tf:"True / False",num:"답 입력",open:"서술형 · 자가 채점"}[q.type];
   let body="";
   if(q.type==="mc"){
-    body=`<div class="choices">${q.choices.map((c,i)=>{
+    body=`<div class="choices">${qChoices.map((c,i)=>{
       let cls="";
       if(rec){ if(i===q.answer) cls="is-right"; else if(rec.given===i) cls="is-wrong"; }
       return `<button class="choice ${cls}" data-c="${i}" ${rec?"disabled":""}><span class="key">${"ABCD"[i]}</span><span>${c}</span></button>`;
@@ -2681,8 +2800,8 @@ function renderQ(){
   const hint=(!rec && q.hint)?(hintOn?`<p class="hintbox">힌트: ${q.hint}</p>`:""):"";
   const st=rec?`<span class="pill st-${rec.status}">${rec.status==="right"?"맞음":"틀림"}</span>`:"";
   area.innerHTML=`<article class="qcard">
-    <div class="qmeta"><span class="pill">${unitLabel}</span><span class="pill src">${q.src}</span><span class="pill src">${typeLabel}</span>${st}<span style="margin-left:auto;display:flex;align-items:center;gap:10px"><span style="font-family:var(--f-mono);font-size:.8rem;color:var(--ink-faint)">${idx+1} / ${list.length}</span><button class="starbtn" data-star aria-pressed="${store.stars.includes(q.id)}" aria-label="나중에 다시 볼 문제로 별표"><span class="st">${store.stars.includes(q.id)?"★":"☆"}</span>별표</button></span></div>
-    <div class="qtext">${q.q}</div>
+    <div class="qmeta"><span class="pill">${unitLabel}</span><span class="pill src">${en&&en.src?en.src:q.src}</span><span class="pill src">${typeLabel}</span>${st}<span style="margin-left:auto;display:flex;align-items:center;gap:10px">${hasEn?`<button class="starbtn" data-lang aria-label="문제 언어 바꾸기">${en?"EN → 한국어":"한국어 → EN"}</button>`:""}<span style="font-family:var(--f-mono);font-size:.8rem;color:var(--ink-faint)">${idx+1} / ${list.length}</span><button class="starbtn" data-star aria-pressed="${store.stars.includes(q.id)}" aria-label="나중에 다시 볼 문제로 별표"><span class="st">${store.stars.includes(q.id)?"★":"☆"}</span>별표</button></span></div>
+    <div class="qtext"${en?' lang="en"':""}>${en?en.q:q.q}</div>
     ${body}${hint}${fb}
     <div class="qnav">
       <button class="btn" id="qPrev" ${idx===0?"disabled":""}>← 이전</button>
@@ -2719,6 +2838,7 @@ $("#qarea").addEventListener("click",e=>{
   const sg=t.closest("[data-set-go]"); if(sg){applySet(sg.dataset.setGo);return;}
   if(!q) return;
   const stb=t.closest("[data-star]"); if(stb){toggleStar(q.id,stb);return;}
+  if(t.closest("[data-lang]")){const ta=$("#openIn"),dv=ta?ta.value:null; store.lang=store.lang==="ko"?"en":"ko"; save(); renderQ(); const t2=$("#openIn"); if(t2&&dv!==null) t2.value=dv; return;}
   const c=t.closest("[data-c]"); if(c&&!c.disabled){const i=+c.dataset.c; record(q,i,i===q.answer); return;}
   const tf=t.closest("[data-tf]"); if(tf&&!tf.disabled){const v=tf.dataset.tf==="true"; record(q,v,v===q.answer); return;}
   if(t.closest("#numGo")){checkNum(); return;}
