@@ -28,7 +28,7 @@
   --shadow-lg:0 12px 34px rgba(16,21,42,.10);
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-pen:"Nanum Pen Script","Comic Sans MS",cursive;
-  --f-math:"STIX Two Text","Times New Roman",serif;
+  --f-math:"STIX Two Text","Times New Roman","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   /* 이전 규칙에서 쓰던 이름 */
   --paper:var(--bg); --card:var(--surface); --ink-soft:var(--ink-2); --ink-faint:var(--ink-3);
@@ -119,6 +119,10 @@ h3{font-size:1.1rem;font-weight:700;margin-top:6px}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .hat{position:relative;display:inline-block}
 .hat::before{content:"^";position:absolute;left:50%;top:-.42em;transform:translateX(-50%);font-family:var(--f-math);font-style:normal;font-size:.85em;line-height:1}
+.ovl{position:relative;display:inline-block;line-height:1}
+.ovl::before{content:"";position:absolute;left:.08em;right:.02em;top:.04em;border-top:.07em solid currentColor}
+#panel-proof .hat{line-height:1}
+#panel-proof .hat::before{top:-.08em}
 .page-head{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
 .page-head h2,.panel>.sec-head h2{font-size:1.9rem;font-weight:700;letter-spacing:-.025em}
 .panel>.sec-head{margin-bottom:6px}
@@ -2054,8 +2058,8 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
       <li><b>11/6(금) 이항 평균·분산, Challenge Zone, 기하</b> · Ch.4 p.12–14. Must-Know("진짜 꼭 외워야 돼"), Challenge Zone 증명은 "시험에 안 나오게", 마지막 Σ(k² + k) 문제는 "저 이거 내고 싶거든요."</li>
       <li><b>11/9(월) 기하 유도·정규분포</b> · Ch.4 p.14, Ch.5 p.1. 기하 E 유도를 보여 줬지만 "그 과정하는 거 시험에 안 나온다", 공식 3개만 외우기. 등비급수 공식은 reference로 줌.</li>
       <li><b>11/10(화) 표준정규·정규근사</b> · Ch.5 p.2–4. Z의 평균 0·분산 1을 말로 보임. 정규근사가 "오늘 제일 중요", 10 조건 꼭 쓰기. CLT는 "이름을 알아두시면 돼요."</li>
-      <li><b>11/23(월) 중심극한정리·unbiased</b> · Ch.5 p.5–6. E(X̄), Var(X̄), E(p̂) 증명, "마지막이 중요합니다" 하고 E(s²) 증명 시작(다 못 끝냄).</li>
-      <li><b>11/24(화) 표본비율·두 비율 차</b> · Ch.5 p.6–8. E(s²) 증명 다시 씀, p̂ 분포("이게 제일 중요한 말"), 정규분포 합은 "증명 생략", 두 비율 차 E·Var.</li>
+      <li><b>11/23(월) 중심극한정리·unbiased</b> · Ch.5 p.5–6. E(<span class="ovl">X</span>), Var(<span class="ovl">X</span>), E(<span class="hat">p</span>) 증명, "마지막이 중요합니다" 하고 E(s²) 증명 시작(다 못 끝냄).</li>
+      <li><b>11/24(화) 표본비율·두 비율 차</b> · Ch.5 p.6–8. E(s²) 증명 다시 씀, <span class="hat">p</span> 분포("이게 제일 중요한 말"), 정규분포 합은 "증명 생략", 두 비율 차 E·Var.</li>
       <li><b>11월 말 정규근사 문제 풀이</b> · "내가 디자인하는 거 무조건 시험에 나온다 했잖아."</li>
       <li><b>11/30(월)~12/1 복습 자료 발표</b> · 복습지 1~6번(실험, 확률, 독립, 배반 ⇒ 종속 학생 발표). "Design of Experiment에 무조건 기말고사 나올 거다. 실제로 냈어요." Matched pairs는 "시험에 안 나옵니다."</li>
       <li><b>12/4(금) 기말 안내</b> · 복습지 7~11번, 시험 형식, 증명 질문에 대한 답(위 인용).</li>
@@ -2084,33 +2088,33 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
 
   <article class="sec pf" data-pid="s2" data-tier="a">
     <div class="pf-head"><span class="pf-tier a">꼭 알라고 함</span><h3>E(s²) = σ² &nbsp;(s²는 n − 1로 나눔)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
-    <p class="pf-en">Show that the sample variance s² = Σ(X<sub>i</sub> − X̄)²/(n − 1) is an unbiased estimator of σ².</p>
+    <p class="pf-en">Show that the sample variance s² = Σ(X<sub>i</sub> − <span class="ovl">X</span>)²/(n − 1) is an unbiased estimator of σ².</p>
     <p class="pf-src"><b>근거</b> 11/23 수업: unbiased estimator 표를 정리하다가 "마지막이 중요합니다. 마지막을 꼭 알아두세요." 하고 증명을 시작했고, 다 못 끝내서 다음 날(11/24) 칠판에 다시 처음부터 썼어요. 이틀에 걸쳐 증명한 건 이것뿐이에요. 프린트 Ch.5 p.6 unbiased 표 s² 행.</p>
     <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
-      <p>재료: E(X<sub>i</sub>) = μ, Var(X<sub>i</sub>) = σ² → <b>E(X<sub>i</sub>²) = σ² + μ²</b>. &nbsp;E(X̄) = μ, Var(X̄) = σ²/n → <b>E(X̄²) = σ²/n + μ²</b>. (둘 다 E(X²) = Var(X) + [E(X)]²)</p>
+      <p>재료: E(X<sub>i</sub>) = μ, Var(X<sub>i</sub>) = σ² → <b>E(X<sub>i</sub>²) = σ² + μ²</b>. &nbsp;E(<span class="ovl">X</span>) = μ, Var(<span class="ovl">X</span>) = σ²/n → <b>E(<span class="ovl">X</span>²) = σ²/n + μ²</b>. (둘 다 E(X²) = Var(X) + [E(X)]²)</p>
       <ol class="steps">
-        <li>Σ(X<sub>i</sub> − X̄)² = ΣX<sub>i</sub>² − 2X̄ΣX<sub>i</sub> + nX̄² = ΣX<sub>i</sub>² − 2nX̄² + nX̄² = ΣX<sub>i</sub>² − nX̄² &nbsp;(ΣX<sub>i</sub> = nX̄)</li>
-        <li>E[Σ(X<sub>i</sub> − X̄)²] = ΣE(X<sub>i</sub>²) − nE(X̄²) = n(σ² + μ²) − n(σ²/n + μ²)</li>
+        <li>Σ(X<sub>i</sub> − <span class="ovl">X</span>)² = ΣX<sub>i</sub>² − 2<span class="ovl">X</span>ΣX<sub>i</sub> + n<span class="ovl">X</span>² = ΣX<sub>i</sub>² − 2n<span class="ovl">X</span>² + n<span class="ovl">X</span>² = ΣX<sub>i</sub>² − n<span class="ovl">X</span>² &nbsp;(ΣX<sub>i</sub> = n<span class="ovl">X</span>)</li>
+        <li>E[Σ(X<sub>i</sub> − <span class="ovl">X</span>)²] = ΣE(X<sub>i</sub>²) − nE(<span class="ovl">X</span>²) = n(σ² + μ²) − n(σ²/n + μ²)</li>
         <li>= nσ² + nμ² − σ² − nμ² = <b>(n − 1)σ²</b></li>
         <li>E(s²) = <span class="fr"><i>1</i><i>n − 1</i></span>·(n − 1)σ² = <b>σ²</b> → unbiased ✓</li>
       </ol>
-      <div class="callout"><b class="tag">외울 포인트</b>n으로 나누면 기댓값이 (n − 1)σ²/n이라 σ²보다 작아요(biased). 그래서 n − 1로 나눠요. 1단계의 <b>ΣX<sub>i</sub> = nX̄</b>를 쓰는 정리가 가장 많이 막히는 곳이에요.</div>
+      <div class="callout"><b class="tag">외울 포인트</b>n으로 나누면 기댓값이 (n − 1)σ²/n이라 σ²보다 작아요(biased). 그래서 n − 1로 나눠요. 1단계의 <b>ΣX<sub>i</sub> = n<span class="ovl">X</span></b>를 쓰는 정리가 가장 많이 막히는 곳이에요.</div>
     </div></details>
   </article>
 
   <article class="sec pf" data-pid="phat" data-tier="a">
-    <div class="pf-head"><span class="pf-tier a">꼭 알라고 함</span><h3>E(p̂) = p &nbsp;(+ Var(p̂) = p(1 − p)/n)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
-    <p class="pf-en">Show that the sample proportion p̂ is an unbiased estimator of the population proportion p.</p>
-    <p class="pf-src"><b>근거</b> 11/23 수업에서 E(s²) 바로 앞에 직접 보였어요. 11/24 수업에서 p̂의 평균과 분산을 다시 구하며 "이게 제일 중요한 말이니까", 평균이 p라는 건 "외워요"라고 했어요. 프린트 Ch.5 p.6 p̂ 행.</p>
+    <div class="pf-head"><span class="pf-tier a">꼭 알라고 함</span><h3>E(<span class="hat">p</span>) = p &nbsp;(+ Var(<span class="hat">p</span>) = p(1 − p)/n)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that the sample proportion <span class="hat">p</span> is an unbiased estimator of the population proportion p.</p>
+    <p class="pf-src"><b>근거</b> 11/23 수업에서 E(s²) 바로 앞에 직접 보였어요. 11/24 수업에서 <span class="hat">p</span>의 평균과 분산을 다시 구하며 "이게 제일 중요한 말이니까", 평균이 p라는 건 "외워요"라고 했어요. 프린트 Ch.5 p.6 <span class="hat">p</span> 행.</p>
     <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
-      <p>i번째로 뽑은 것이 성공이면 X<sub>i</sub> = 1, 실패면 0 → X<sub>i</sub> ~ Bernoulli(p), 서로 독립. p̂ = (X<sub>1</sub> + … + X<sub>n</sub>)/n</p>
+      <p>i번째로 뽑은 것이 성공이면 X<sub>i</sub> = 1, 실패면 0 → X<sub>i</sub> ~ Bernoulli(p), 서로 독립. <span class="hat">p</span> = (X<sub>1</sub> + … + X<sub>n</sub>)/n</p>
       <ol class="steps">
         <li>E(X<sub>i</sub>) = 1·p + 0·(1 − p) = p</li>
-        <li>E(p̂) = <span class="fr"><i>1</i><i>n</i></span>[E(X<sub>1</sub>) + … + E(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>·np = <b>p</b> → unbiased ✓</li>
+        <li>E(<span class="hat">p</span>) = <span class="fr"><i>1</i><i>n</i></span>[E(X<sub>1</sub>) + … + E(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>·np = <b>p</b> → unbiased ✓</li>
         <li>(분산) Var(X<sub>i</sub>) = E(X<sub>i</sub>²) − p² = p − p² = p(1 − p)</li>
-        <li>Var(p̂) = <span class="fr"><i>1</i><i>n²</i></span>·[Var(X<sub>1</sub>) + … + Var(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n²</i></span>·np(1 − p) = <b>p(1 − p)/n</b> &nbsp;(독립이라 분산이 더해짐)</li>
+        <li>Var(<span class="hat">p</span>) = <span class="fr"><i>1</i><i>n²</i></span>·[Var(X<sub>1</sub>) + … + Var(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n²</i></span>·np(1 − p) = <b>p(1 − p)/n</b> &nbsp;(독립이라 분산이 더해짐)</li>
       </ol>
-      <p class="pf-alt">수업에서 쓴 방법: np̂ = X<sub>1</sub> + … + X<sub>n</sub> ~ B(n, p)이니까 E(np̂) = np, Var(np̂) = np(1 − p). 이걸 n, n²으로 나누면 p, p(1 − p)/n.</p>
+      <p class="pf-alt">수업에서 쓴 방법: n<span class="hat">p</span> = X<sub>1</sub> + … + X<sub>n</sub> ~ B(n, p)이니까 E(n<span class="hat">p</span>) = np, Var(n<span class="hat">p</span>) = np(1 − p). 이걸 n, n²으로 나누면 p, p(1 − p)/n.</p>
     </div></details>
   </article>
 
@@ -2266,17 +2270,17 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
   </article>
 
   <article class="sec pf" data-pid="xbar" data-tier="b">
-    <div class="pf-head"><span class="pf-tier b">수업에서 증명</span><h3>E(X̄) = μ, &nbsp;Var(X̄) = σ²/n</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
-    <p class="pf-en">Let X<sub>1</sub>, …, X<sub>n</sub> be independent with mean μ and variance σ². Show that E(X̄) = μ and Var(X̄) = σ²/n.</p>
-    <p class="pf-src"><b>근거</b> 11/23 수업에서 직접 보였어요(X̄가 unbiased라는 부분은 "집에서 한번 해보시고"). 11/24에는 "Var(x̄) = σ²/n은 계산 없이도 바로 구할 수 있어야 돼"라고 했어요. 프린트 Ch.5 p.5 CLT 아래 ∵ 줄, unbiased 표 x̄ 행.</p>
+    <div class="pf-head"><span class="pf-tier b">수업에서 증명</span><h3>E(<span class="ovl">X</span>) = μ, &nbsp;Var(<span class="ovl">X</span>) = σ²/n</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Let X<sub>1</sub>, …, X<sub>n</sub> be independent with mean μ and variance σ². Show that E(<span class="ovl">X</span>) = μ and Var(<span class="ovl">X</span>) = σ²/n.</p>
+    <p class="pf-src"><b>근거</b> 11/23 수업에서 직접 보였어요(<span class="ovl">X</span>가 unbiased라는 부분은 "집에서 한번 해보시고"). 11/24에는 "Var(<span class="ovl">x</span>) = σ²/n은 계산 없이도 바로 구할 수 있어야 돼"라고 했어요. 프린트 Ch.5 p.5 CLT 아래 ∵ 줄, unbiased 표 <span class="ovl">x</span> 행.</p>
     <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
       <ol class="steps">
-        <li>E(X̄) = E[<span class="fr"><i>1</i><i>n</i></span>(X<sub>1</sub> + … + X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>[E(X<sub>1</sub>) + … + E(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>·nμ = <b>μ</b></li>
-        <li>Var(X̄) = <span class="fr"><i>1</i><i>n²</i></span>Var(X<sub>1</sub> + … + X<sub>n</sub>) &nbsp;(Var(aX) = a²Var(X))</li>
+        <li>E(<span class="ovl">X</span>) = E[<span class="fr"><i>1</i><i>n</i></span>(X<sub>1</sub> + … + X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>[E(X<sub>1</sub>) + … + E(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>·nμ = <b>μ</b></li>
+        <li>Var(<span class="ovl">X</span>) = <span class="fr"><i>1</i><i>n²</i></span>Var(X<sub>1</sub> + … + X<sub>n</sub>) &nbsp;(Var(aX) = a²Var(X))</li>
         <li>= <span class="fr"><i>1</i><i>n²</i></span>[Var(X<sub>1</sub>) + … + Var(X<sub>n</sub>)] &nbsp;(<b>독립</b>이라 분산이 더해짐)</li>
         <li>= <span class="fr"><i>1</i><i>n²</i></span>·nσ² = <b>σ²/n</b> ✓</li>
       </ol>
-      <div class="callout"><b class="tag">외울 포인트</b>표본은 복원추출(독립)이 기본이라는 말을 함께 기억하세요. 그래서 3단계가 성립해요. X(하나)와 X̄(평균)를 헷갈리지 말라고 여러 번 강조했어요.</div>
+      <div class="callout"><b class="tag">외울 포인트</b>표본은 복원추출(독립)이 기본이라는 말을 함께 기억하세요. 그래서 3단계가 성립해요. X(하나)와 <span class="ovl">X</span>(평균)를 헷갈리지 말라고 여러 번 강조했어요.</div>
     </div></details>
   </article>
 
@@ -2296,15 +2300,15 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
   </article>
 
   <article class="sec pf" data-pid="twoprop" data-tier="b">
-    <div class="pf-head"><span class="pf-tier b">수업에서 보임</span><h3>두 비율의 차: E(p̂<sub>1</sub> − p̂<sub>2</sub>), Var(p̂<sub>1</sub> − p̂<sub>2</sub>)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
-    <p class="pf-en">Show that p̂<sub>1</sub> − p̂<sub>2</sub> is an unbiased estimator of p<sub>1</sub> − p<sub>2</sub>, and find its variance (independent samples).</p>
+    <div class="pf-head"><span class="pf-tier b">수업에서 보임</span><h3>두 비율의 차: E(<span class="hat">p</span><sub>1</sub> − <span class="hat">p</span><sub>2</sub>), Var(<span class="hat">p</span><sub>1</sub> − <span class="hat">p</span><sub>2</sub>)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that <span class="hat">p</span><sub>1</sub> − <span class="hat">p</span><sub>2</sub> is an unbiased estimator of p<sub>1</sub> − p<sub>2</sub>, and find its variance (independent samples).</p>
     <p class="pf-src"><b>근거</b> 11/24 수업에서 기댓값은 선형성으로 직접 보였고, 분산은 학생들이 먼저 채운 뒤 확인했어요. "independent 아니면 normal이 안 되거든요. 그래서 independent라면 꼭 아셔야 되고." 프린트 Ch.5 p.7.</p>
     <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
       <ol class="steps">
-        <li>E(p̂<sub>1</sub> − p̂<sub>2</sub>) = E(p̂<sub>1</sub>) − E(p̂<sub>2</sub>) = <b>p<sub>1</sub> − p<sub>2</sub></b> → unbiased</li>
-        <li>Var(p̂<sub>1</sub> − p̂<sub>2</sub>) = Var(p̂<sub>1</sub>) + Var(p̂<sub>2</sub>) = <b><span class="fr"><i>p<sub>1</sub>(1 − p<sub>1</sub>)</i><i>n<sub>1</sub></i></span> + <span class="fr"><i>p<sub>2</sub>(1 − p<sub>2</sub>)</i><i>n<sub>2</sub></i></span></b> &nbsp;(두 표본이 독립)</li>
+        <li>E(<span class="hat">p</span><sub>1</sub> − <span class="hat">p</span><sub>2</sub>) = E(<span class="hat">p</span><sub>1</sub>) − E(<span class="hat">p</span><sub>2</sub>) = <b>p<sub>1</sub> − p<sub>2</sub></b> → unbiased</li>
+        <li>Var(<span class="hat">p</span><sub>1</sub> − <span class="hat">p</span><sub>2</sub>) = Var(<span class="hat">p</span><sub>1</sub>) + Var(<span class="hat">p</span><sub>2</sub>) = <b><span class="fr"><i>p<sub>1</sub>(1 − p<sub>1</sub>)</i><i>n<sub>1</sub></i></span> + <span class="fr"><i>p<sub>2</sub>(1 − p<sub>2</sub>)</i><i>n<sub>2</sub></i></span></b> &nbsp;(두 표본이 독립)</li>
       </ol>
-      <p class="pf-alt">x̄<sub>1</sub> − x̄<sub>2</sub>도 똑같아요: E = μ<sub>1</sub> − μ<sub>2</sub>, Var = σ<sub>1</sub>²/n<sub>1</sub> + σ<sub>2</sub>²/n<sub>2</sub>.</p>
+      <p class="pf-alt"><span class="ovl">x</span><sub>1</sub> − <span class="ovl">x</span><sub>2</sub>도 똑같아요: E = μ<sub>1</sub> − μ<sub>2</sub>, Var = σ<sub>1</sub>²/n<sub>1</sub> + σ<sub>2</sub>²/n<sub>2</sub>.</p>
     </div></details>
   </article>
 
