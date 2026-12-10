@@ -123,6 +123,10 @@ h3{font-size:1.1rem;font-weight:700;margin-top:6px}
 .ovl::before{content:"";position:absolute;left:.08em;right:.02em;top:.04em;border-top:.07em solid currentColor}
 #panel-proof .hat{line-height:1}
 #panel-proof .hat::before{top:-.08em}
+.hat.lo{line-height:1}
+.hat.lo::before{top:-.08em}
+.ovl.lo::before{top:.15em}
+.nobr{white-space:nowrap}
 .page-head{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
 .page-head h2,.panel>.sec-head h2{font-size:1.9rem;font-weight:700;letter-spacing:-.025em}
 .panel>.sec-head{margin-bottom:6px}
@@ -4751,6 +4755,36 @@ $("#panel-proof").addEventListener("click",e=>{
   store.proofs=[...set];save();pfRender();
 });
 pfRender();
+
+/* ---------- p̂·X̄·x̄ 표기: 결합 문자는 글꼴에 따라 모자/윗줄이 옆으로 밀려서, 화면에 그릴 때 위치 고정 표기로 바꿈 ---------- */
+const ACC_RE=/([A-Za-z])([\u0302\u0304])([\u2080-\u209C\u00B2\u00B3\u00B9\u2070-\u207F]*)/g, ACC_SKIP="SCRIPT,STYLE,TEXTAREA,INPUT,TITLE,OPTION,svg,SVG";
+function accFix(root){
+  if(!root||root.nodeType===3&&!root.parentNode) return;
+  const list=[];
+  if(root.nodeType===3) list.push(root);
+  else if(root.nodeType===1){
+    if(root.closest&&root.closest(ACC_SKIP+",[contenteditable]")) return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[\u0302\u0304]/.test(n.data)?1:2});
+    let n;while(n=w.nextNode())list.push(n);
+  }
+  for(const t of list){
+    if(!/[\u0302\u0304]/.test(t.data)) continue;
+    const par=t.parentElement;if(!par||par.closest(ACC_SKIP+",[contenteditable]")) continue;
+    const frag=document.createDocumentFragment();let last=0;ACC_RE.lastIndex=0;let m;
+    while(m=ACC_RE.exec(t.data)){
+      if(m.index>last) frag.appendChild(document.createTextNode(t.data.slice(last,m.index)));
+      const sp=document.createElement("span"),lo=m[1]===m[1].toLowerCase();
+      sp.className=(m[2]==="\u0302"?"hat":"ovl")+(lo?" lo":"");sp.textContent=m[1];
+      if(m[3]){const w=document.createElement("span");w.className="nobr";w.append(sp,m[3]);frag.appendChild(w);}else frag.appendChild(sp);
+      last=m.index+m[0].length;
+    }
+    if(!last) continue;
+    if(last<t.data.length) frag.appendChild(document.createTextNode(t.data.slice(last)));
+    par.replaceChild(frag,t);
+  }
+}
+accFix(document.body);
+new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")accFix(m.target);else m.addedNodes.forEach(accFix);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
 /* ---------- init ---------- */
 applySet("all");
