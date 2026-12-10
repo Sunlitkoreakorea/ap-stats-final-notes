@@ -3809,7 +3809,7 @@ function renderHome(){
 function renderSb(){
   const a=store.answers,done=Q.filter(q=>a[q.id]).length;
   const sp=$("#sbPrac");if(sp)sp.textContent=done+"/"+Q.length;
-  const sr=$("#sbRun");if(sr){const rs=runStats();sr.textContent=rs.doneSteps+"/"+RUN.length;}
+  const sr=$("#sbRun");if(sr){const rs=runStats();sr.textContent=(rs.started?Math.min(store.run.i+1,RUN.length):0)+"/"+RUN.length;}
   const se=$("#sbExam");if(se)se.textContent=ex.phase==="solve"?exDone()+"/"+EXAM.length:(ex.phase==="graded"?exGradeAll().ok+"/"+exMC.length:"OMR");
   const pr=$("#sbProg");if(pr)pr.innerHTML=`<div style="display:flex;justify-content:space-between"><span>연습 진행</span><span class="mono">${Math.round(done/Q.length*100)}%</span></div><div class="bar"><i style="width:${done/Q.length*100}%"></i></div>`;
 }
@@ -4241,8 +4241,9 @@ function runAfterQ(){
 }
 function runMeta(){
   const st=runStats(), N=RUN.length;
-  $("#runBar").style.width=(N?st.doneSteps/N*100:0)+"%";
-  $("#runCount").textContent=`${st.doneSteps}/${N} 단계 완료 · 프린트 문제 ${st.ans}/${st.total}`;
+  const cur=Math.min(store.run.i+1,N), atEnd=store.run.i>=N;
+  $("#runBar").style.width=(N?cur/N*100:0)+"%";
+  $("#runCount").textContent=atEnd?`${N}단계 모두 봄 · 프린트 문제 ${st.ans}/${st.total}`:`${cur}번째 단계 / 전체 ${N}단계 · 프린트 문제 ${st.ans}/${st.total}`;
   let html="", lastU="";
   RUN.forEach((s,k)=>{
     if(s.u!==lastU){html+=`<h4>${UNIT_NAME[s.u]}</h4>`;lastU=s.u;}
