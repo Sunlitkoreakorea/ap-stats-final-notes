@@ -559,6 +559,27 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
 .tpaused{opacity:.5;animation:tblink 1.4s ease-in-out infinite}
 @keyframes tblink{50%{opacity:.15}}
 .btn[aria-pressed="true"][data-ex="pause"]{background:var(--hl);border-color:var(--hl);color:#10152A}
+/* 증명 암기 */
+.pf-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.pf-bar .seg{flex:0 1 460px}
+.pf-count{font-size:.85rem;color:var(--ink-2)}
+.pf-how{margin-bottom:6px}
+.pf-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pf-head h3{margin:0;font-size:1.08rem;flex:1 1 260px;font-family:var(--f-math)}
+.pf-tier{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pf-tier.a{background:color-mix(in srgb,var(--pen) 14%,transparent);color:var(--pen)}
+.pf-tier.b{background:var(--accent-bg);color:var(--accent)}
+.pf-know[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.pf-en{font-family:var(--f-math);margin:10px 0 6px;padding:8px 12px;background:var(--surface-2);border-radius:10px}
+.pf-src{font-size:.86rem;color:var(--ink-2);margin:0 0 10px}
+.pf-src b{color:var(--ink);margin-right:4px}
+.pf-hint{font-size:.78rem;color:var(--ink-3);font-weight:400}
+.pf-body{padding:4px 16px 14px}
+.pf-body .steps{margin:6px 0 10px;padding-left:1.3em;font-family:var(--f-math)}
+.pf-body .steps li+li{margin-top:5px}
+.pf-alt{font-size:.88rem;color:var(--ink-2)}
+.pf.is-known{opacity:.72}
+.pf-outlist li{font-size:.92rem}
 </style>
 
 </head>
@@ -585,6 +606,7 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
       <button class="unit" data-unit="norm" aria-pressed="false">Ch.5 정규분포·정규근사</button>
       <button class="unit" data-unit="clt" aria-pressed="false">Ch.5 표본분포·CLT·비율·평균</button>
     </div>
+    <button class="tab" role="tab" id="tab-proof" data-tab="proof" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg>증명 암기<span class="badge" id="sbProof"></span></button>
     <p class="sb-label">연습</p>
     <button class="tab" role="tab" id="tab-practice" data-tab="practice" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.5 5M3.5 12l1.2 1.2L6.5 11M3.5 18l1.2 1.2L6.5 17"/></svg>문제 풀기<span class="badge" id="sbPrac"></span></button>
     <button class="tab" role="tab" id="tab-exam" data-tab="exam" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/><circle cx="15" cy="15" r="1.4"/></svg>실전 모의고사<span class="badge" id="sbExam">OMR</span></button>
@@ -1996,6 +2018,252 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
   </div>
 </section>
 
+<!-- ============ 증명 암기 ============ -->
+<section class="panel" id="panel-proof" role="tabpanel" aria-labelledby="tab-proof" hidden>
+  <div class="page-head">
+    <p class="eyebrow">증명 암기 · 수업 녹음 기준</p>
+    <h2>기말에 나올 수 있는 증명</h2>
+    <p class="lead">기말고사 안내 수업에서 "증명 문제도 나오나요?"라는 질문에 선생님이 이렇게 답했어요. <b>"제가 안 나온다고 한 증명도 있어요. 그런 말 안 했으면 그냥 나온다고 보시면 돼요. 내가 나온다고 한 증명도 있어."</b> 그래서 수업 녹음에서 선생님이 한 말을 기준으로 세 묶음으로 나눴어요.</p>
+  </div>
+  <div class="pf-bar">
+    <div class="seg" role="group" aria-label="보기 범위" id="pfFilter">
+      <button data-pf="all" aria-pressed="true">전체</button>
+      <button data-pf="a" aria-pressed="false">1순위</button>
+      <button data-pf="b" aria-pressed="false">나올 수 있음</button>
+      <button data-pf="todo" aria-pressed="false">안 외운 것만</button>
+    </div>
+    <span class="pf-count mono" id="pfCount"></span>
+  </div>
+  <div class="callout pf-how"><b class="tag">외우는 법</b>문제 줄(영어)만 보고 종이에 증명을 끝까지 써 본 다음 <b>증명 보기</b>를 열어 맞춰 보세요. 빠진 줄 없이 썼으면 <b>외웠어요</b>를 누르세요. 시험지는 영어로 나오고, 서술형은 필요한 단계를 빠뜨리면 감점이에요.</div>
+
+  <h3 class="h-sec pf-group" data-tier="a">1순위 · 나온다고 했거나 꼭 알라고 한 것</h3>
+
+  <article class="sec pf" data-pid="varform" data-tier="a">
+    <div class="pf-head"><span class="pf-tier a">나온다고 함</span><h3>Var(X) = E(X²) − [E(X)]²</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that Var(X) = E(X²) − [E(X)]².</p>
+    <p class="pf-src"><b>근거</b> 확률변수 수업: "이거 진짜 완전 중요한 거예요… 꼭 외워주시고요." 이렇게 말한 뒤 수업에서 직접 증명했어요. 시험에 나온다고 했다는 얘기도 있어요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <p>μ = E(X)라고 두면</p>
+      <ol class="steps">
+        <li>Var(X) = E[(X − μ)²] &nbsp;(분산의 정의)</li>
+        <li>= E[X² − 2μX + μ²] &nbsp;(완전제곱식 전개)</li>
+        <li>= E(X²) − 2μE(X) + μ² &nbsp;(기댓값은 나눠지고, 상수는 밖으로: E(aX + b) = aE(X) + b)</li>
+        <li>= E(X²) − 2μ·μ + μ² = E(X²) − μ² = <b>E(X²) − [E(X)]²</b> ✓</li>
+      </ol>
+      <p class="pf-alt">합 기호로 쓰면: Σ(x<sub>i</sub> − μ)²p<sub>i</sub> = Σx<sub>i</sub>²p<sub>i</sub> − 2μΣx<sub>i</sub>p<sub>i</sub> + μ²Σp<sub>i</sub> = E(X²) − 2μ² + μ² (Σp<sub>i</sub> = 1)</p>
+      <div class="callout"><b class="tag">외울 포인트</b>3번째 줄에서 <b>E(X) = μ</b>, <b>Σp<sub>i</sub> = 1</b>을 쓰는 게 핵심이에요. 거꾸로 쓴 <b>E(X²) = Var(X) + μ²</b>는 E(s²) 증명에서 다시 써요.</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="s2" data-tier="a">
+    <div class="pf-head"><span class="pf-tier a">꼭 알라고 함</span><h3>E(s²) = σ² &nbsp;(s²는 n − 1로 나눔)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that the sample variance s² = Σ(X<sub>i</sub> − X̄)²/(n − 1) is an unbiased estimator of σ².</p>
+    <p class="pf-src"><b>근거</b> 중심극한정리 수업: unbiased estimator를 정리하다가 "마지막이 중요합니다. 마지막을 꼭 알아두세요." 하고 이 증명을 했어요. 9월에 "n − 1로 꼭 나눠야 한다"고 한 이유가 이 증명이에요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <p>재료: E(X<sub>i</sub>) = μ, Var(X<sub>i</sub>) = σ² → <b>E(X<sub>i</sub>²) = σ² + μ²</b>. &nbsp;E(X̄) = μ, Var(X̄) = σ²/n → <b>E(X̄²) = σ²/n + μ²</b>. (둘 다 E(X²) = Var(X) + [E(X)]²)</p>
+      <ol class="steps">
+        <li>Σ(X<sub>i</sub> − X̄)² = ΣX<sub>i</sub>² − 2X̄ΣX<sub>i</sub> + nX̄² = ΣX<sub>i</sub>² − 2nX̄² + nX̄² = ΣX<sub>i</sub>² − nX̄² &nbsp;(ΣX<sub>i</sub> = nX̄)</li>
+        <li>E[Σ(X<sub>i</sub> − X̄)²] = ΣE(X<sub>i</sub>²) − nE(X̄²) = n(σ² + μ²) − n(σ²/n + μ²)</li>
+        <li>= nσ² + nμ² − σ² − nμ² = <b>(n − 1)σ²</b></li>
+        <li>E(s²) = <span class="fr"><i>1</i><i>n − 1</i></span>·(n − 1)σ² = <b>σ²</b> → unbiased ✓</li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>n으로 나누면 기댓값이 (n − 1)σ²/n이라 σ²보다 작아요(biased). 그래서 n − 1로 나눠요. 1단계의 <b>ΣX<sub>i</sub> = nX̄</b>를 쓰는 정리가 가장 많이 막히는 곳이에요.</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="phat" data-tier="a">
+    <div class="pf-head"><span class="pf-tier a">1순위</span><h3>E(p̂) = p &nbsp;(+ Var(p̂) = p(1 − p)/n)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that the sample proportion p̂ is an unbiased estimator of the population proportion p.</p>
+    <p class="pf-src"><b>근거</b> 중심극한정리 수업에서 E(s²) 바로 앞에 직접 보였어요. 표본비율 수업에서도 같은 방법으로 평균과 분산을 구했어요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <p>i번째로 뽑은 것이 성공이면 X<sub>i</sub> = 1, 실패면 0 → X<sub>i</sub> ~ Bernoulli(p), 서로 독립. p̂ = (X<sub>1</sub> + … + X<sub>n</sub>)/n</p>
+      <ol class="steps">
+        <li>E(X<sub>i</sub>) = 1·p + 0·(1 − p) = p</li>
+        <li>E(p̂) = <span class="fr"><i>1</i><i>n</i></span>[E(X<sub>1</sub>) + … + E(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>·np = <b>p</b> → unbiased ✓</li>
+        <li>(분산) Var(X<sub>i</sub>) = E(X<sub>i</sub>²) − p² = p − p² = p(1 − p)</li>
+        <li>Var(p̂) = <span class="fr"><i>1</i><i>n²</i></span>·[Var(X<sub>1</sub>) + … + Var(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n²</i></span>·np(1 − p) = <b>p(1 − p)/n</b> &nbsp;(독립이라 분산이 더해짐)</li>
+      </ol>
+      <p class="pf-alt">다른 방법: X<sub>1</sub> + … + X<sub>n</sub> ~ B(n, p)이니까 E = np, 이걸 n으로 나누면 p.</p>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="disjoint" data-tier="a">
+    <div class="pf-head"><span class="pf-tier a">나온다고 함</span><h3>확률이 0이 아닌 배반사건은 항상 종속</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that two mutually exclusive (disjoint) events A and B with nonzero probabilities are always dependent.</p>
+    <p class="pf-src"><b>근거</b> 조건부확률 수업에서 8분 동안 직접 증명하게 하고 "이런 것도 다 시험에 나올 수 있어요. 나올 것 같아요."라고 했어요. 기말 안내 수업에서 "나온다고 한 증명"을 물었을 때도 학생들이 바로 독립 증명을 떠올렸어요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <p>P(A) &gt; 0, P(B) &gt; 0, A ∩ B = ∅ (귀류법)</p>
+      <ol class="steps">
+        <li>A와 B가 독립이라고 가정하면 P(A ∩ B) = P(A)P(B) &gt; 0</li>
+        <li>그런데 배반이라 A ∩ B = ∅ → P(A ∩ B) = 0</li>
+        <li>0 &gt; 0이 되어 모순. 따라서 A와 B는 <b>독립이 아니다(종속)</b> ✓</li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>"with nonzero probabilities" 조건을 1단계에서 꼭 써야 해요. P(A) = 0이면 독립이 될 수 있거든요.</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="complement" data-tier="a">
+    <div class="pf-head"><span class="pf-tier a">나온다고 함</span><h3>A, B가 독립이면 Aᶜ, B도 독립</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">If A and B are independent, show that Aᶜ and B are also independent.</p>
+    <p class="pf-src"><b>근거</b> 위 증명과 같은 수업에서 함께 증명하게 했어요. "두 번째가 더 쉬워요."</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>B = (A ∩ B) ∪ (Aᶜ ∩ B)이고, 두 사건은 겹치지 않음(배반)</li>
+        <li>P(B) = P(A ∩ B) + P(Aᶜ ∩ B) → P(Aᶜ ∩ B) = P(B) − P(A ∩ B)</li>
+        <li>= P(B) − P(A)P(B) &nbsp;(A, B 독립)</li>
+        <li>= P(B)[1 − P(A)] = P(Aᶜ)P(B) → Aᶜ, B 독립 ✓</li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>1단계의 "B를 A인 부분과 A 아닌 부분으로 쪼갠다"가 전부예요. 벤다이어그램은 이해할 때만 쓰고, 답안에는 식으로 쓰세요.</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="sumk2k" data-tier="a">
+    <div class="pf-head"><span class="pf-tier a">내고 싶다고 함</span><h3>계산형: Σ(k² + k)·₁₀₀C<sub>k</sub>(1/4)<sup>k</sup>(3/4)<sup>100−k</sup></h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Compute Σ<sub>k=0</sub><sup>100</sup> (k² + k)·<sub>100</sub>C<sub>k</sub>(1/4)<sup>k</sup>(3/4)<sup>100−k</sup>.</p>
+    <p class="pf-src"><b>근거</b> 이항분포 수업: 이항분포 평균·분산의 조합 증명은 "시험에 안 나오게" 하겠지만 "밑에 마지막에 이런 건 나올 수 있어", "저 이거 내고 싶거든요"라고 했어요. 증명이 아니라 이항분포의 E, Var로 바꿔 푸는 문제예요.</p>
+    <details class="rv pf-proof"><summary>풀이 보기 <span class="pf-hint">종이에 먼저 풀어 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>₁₀₀C<sub>k</sub>(1/4)<sup>k</sup>(3/4)<sup>100−k</sup> = P(X = k), X ~ B(100, 1/4)로 알아보기</li>
+        <li>그러면 식 = Σ(k² + k)P(X = k) = E(X² + X) = E(X²) + E(X)</li>
+        <li>E(X) = np = 25, &nbsp;Var(X) = np(1 − p) = 100·(1/4)·(3/4) = 75/4</li>
+        <li>E(X²) = Var(X) + [E(X)]² = 75/4 + 625</li>
+        <li>답 = 75/4 + 625 + 25 = <b>2675/4 = 668.75</b></li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>계산기 없이 보는 시험이고, 답은 최종 값까지 써야 해요. 숫자는 바뀌어 나올 수 있어요.</div>
+    </div></details>
+  </article>
+
+  <h3 class="h-sec pf-group" data-tier="b">나올 수 있음 · 따로 빼지 않은 증명 (숙제·기출 포함)</h3>
+
+  <article class="sec pf" data-pid="exy" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">기출 16(1) · 숙제</span><h3>X, Y 독립 → E(XY) = E(X)E(Y)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Suppose that X and Y are independent discrete random variables. Show that E(XY) = E(X)E(Y).</p>
+    <p class="pf-src"><b>근거</b> 확률변수 수업에서 숙제로 냈고 다음 시간에 검사했어요. 선생님이 나눠 준 예전 기말고사 16번(1)이에요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>E(XY) = Σ<sub>i</sub>Σ<sub>j</sub> x<sub>i</sub>y<sub>j</sub>·P(X = x<sub>i</sub>, Y = y<sub>j</sub>) &nbsp;(정의)</li>
+        <li>= Σ<sub>i</sub>Σ<sub>j</sub> x<sub>i</sub>y<sub>j</sub>·P(X = x<sub>i</sub>)P(Y = y<sub>j</sub>) &nbsp;(<b>독립</b>이라 곱으로 쪼개짐)</li>
+        <li>= Σ<sub>i</sub> x<sub>i</sub>P(X = x<sub>i</sub>) · Σ<sub>j</sub> y<sub>j</sub>P(Y = y<sub>j</sub>) &nbsp;(j와 상관없는 것을 밖으로)</li>
+        <li>= <b>E(X)E(Y)</b> ✓</li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>2단계에서 "independent"를 꼭 이유로 쓰세요. 독립이 아니면 이 줄이 성립하지 않아요.</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="varxy" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">기출 16(2)</span><h3>X, Y 독립 → Var(X ± Y) = Var(X) + Var(Y)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Suppose that X and Y are independent. Show that Var(X − Y) = Var(X) + Var(Y).</p>
+    <p class="pf-src"><b>근거</b> 예전 기말고사 16번(2)이에요. 바로 위 E(XY) = E(X)E(Y)를 쓰는 문제예요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <p>μ<sub>X</sub> = E(X), μ<sub>Y</sub> = E(Y)</p>
+      <ol class="steps">
+        <li>Var(X − Y) = E[(X − Y)²] − [E(X − Y)]²</li>
+        <li>= E(X²) − 2E(XY) + E(Y²) − (μ<sub>X</sub>² − 2μ<sub>X</sub>μ<sub>Y</sub> + μ<sub>Y</sub>²)</li>
+        <li>= [E(X²) − μ<sub>X</sub>²] + [E(Y²) − μ<sub>Y</sub>²] − 2[E(XY) − μ<sub>X</sub>μ<sub>Y</sub>]</li>
+        <li>독립이라 E(XY) = μ<sub>X</sub>μ<sub>Y</sub> → 마지막 괄호 = 0</li>
+        <li>= <b>Var(X) + Var(Y)</b> ✓ &nbsp;(X + Y도 똑같이, 부호만 +2[…])</li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>빼도 분산은 <b>더해져요</b>. 1단계는 Var = E(X²) − [E(X)]² 공식이에요(1순위 첫 증명).</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="eaxb" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">수업에서 증명</span><h3>E(aX + b) = aE(X) + b</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that E(aX + b) = aE(X) + b for constants a and b.</p>
+    <p class="pf-src"><b>근거</b> 확률변수 수업에서 "기댓값의 정의를 이용해서" 증명했어요. 그전 퀴즈와 비슷하다고 했어요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>E(aX + b) = Σ(ax<sub>i</sub> + b)P(X = x<sub>i</sub>)</li>
+        <li>= aΣx<sub>i</sub>P(X = x<sub>i</sub>) + bΣP(X = x<sub>i</sub>)</li>
+        <li>= a·E(X) + b·1 = <b>aE(X) + b</b> ✓ &nbsp;(확률을 다 더하면 1)</li>
+      </ol>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="varaxb" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">집에서 해 보라고 함</span><h3>Var(aX + b) = a²Var(X)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that Var(aX + b) = a²Var(X).</p>
+    <p class="pf-src"><b>근거</b> 확률변수 수업 프린트의 기댓값·분산 성질 중 하나예요. 안 나온다고 한 적이 없어요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>E(aX + b) = aμ + b &nbsp;(μ = E(X))</li>
+        <li>Var(aX + b) = E[(aX + b − (aμ + b))²] = E[a²(X − μ)²]</li>
+        <li>= a²E[(X − μ)²] = <b>a²Var(X)</b> ✓ &nbsp;(b는 사라짐: 전체를 옮겨도 퍼진 정도는 같음)</li>
+      </ol>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="xbar" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">수업에서 증명</span><h3>E(X̄) = μ, &nbsp;Var(X̄) = σ²/n</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Let X<sub>1</sub>, …, X<sub>n</sub> be independent with mean μ and variance σ². Show that E(X̄) = μ and Var(X̄) = σ²/n.</p>
+    <p class="pf-src"><b>근거</b> 중심극한정리 수업에서 "엄청 간단하게" 보였어요. X̄가 μ의 unbiased estimator라는 증명이기도 해요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>E(X̄) = E[<span class="fr"><i>1</i><i>n</i></span>(X<sub>1</sub> + … + X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>[E(X<sub>1</sub>) + … + E(X<sub>n</sub>)] = <span class="fr"><i>1</i><i>n</i></span>·nμ = <b>μ</b></li>
+        <li>Var(X̄) = <span class="fr"><i>1</i><i>n²</i></span>Var(X<sub>1</sub> + … + X<sub>n</sub>) &nbsp;(Var(aX) = a²Var(X))</li>
+        <li>= <span class="fr"><i>1</i><i>n²</i></span>[Var(X<sub>1</sub>) + … + Var(X<sub>n</sub>)] &nbsp;(<b>독립</b>이라 분산이 더해짐)</li>
+        <li>= <span class="fr"><i>1</i><i>n²</i></span>·nσ² = <b>σ²/n</b> ✓</li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>표본은 복원추출(독립)이 기본이라는 말을 함께 기억하세요. 그래서 3단계가 성립해요.</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="binom" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">기출 19</span><h3>베르누이·이항분포의 평균과 분산 (베르누이 합으로)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Let X follow the binomial distribution with n trials and probability of success p. Find the variance of X.</p>
+    <p class="pf-src"><b>근거</b> 예전 기말고사 19번(15점)이에요. 올해 선생님은 nC<sub>k</sub>로 직접 하는 증명(Challenge Zone)은 안 나온다고 했어요. 그래서 수업에서 먼저 한 쉬운 방법, 베르누이 n개의 합으로 쓰는 방법을 외워 두면 돼요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>베르누이 Y: E(Y) = 1·p + 0·(1 − p) = p, &nbsp;E(Y²) = 1²·p + 0²·(1 − p) = p</li>
+        <li>Var(Y) = E(Y²) − [E(Y)]² = p − p² = p(1 − p)</li>
+        <li>X = Y<sub>1</sub> + … + Y<sub>n</sub> (i번째 시행 성공이면 Y<sub>i</sub> = 1), Y<sub>i</sub>는 서로 <b>독립</b>인 Bernoulli(p)</li>
+        <li>E(X) = ΣE(Y<sub>i</sub>) = <b>np</b></li>
+        <li>Var(X) = ΣVar(Y<sub>i</sub>) = <b>np(1 − p)</b> ✓ &nbsp;(독립이라 분산이 더해짐)</li>
+      </ol>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="hyper" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">기출 17</span><h3>비복원 추출(초기하): Σ P(X = k) = 1</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">An urn contains N cards: K pink cards and N − K blue cards. Let X be the number of pink cards when you draw n cards without replacement (n &lt; K). Prove that Σ<sub>k=0</sub><sup>n</sup> P(X = k) = 1.</p>
+    <p class="pf-src"><b>근거</b> 예전 기말고사 17번(10점)이에요. 올해 수업에서는 따로 다루지 않았지만, 안 나온다고 한 적도 없어요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>P(X = k) = <span class="fr"><i><sub>K</sub>C<sub>k</sub> · <sub>N−K</sub>C<sub>n−k</sub></i><i><sub>N</sub>C<sub>n</sub></i></span> &nbsp;(분홍 k장, 파랑 n − k장을 고르는 경우 / 전체 경우)</li>
+        <li>Σ<sub>k=0</sub><sup>n</sup> <sub>K</sub>C<sub>k</sub>·<sub>N−K</sub>C<sub>n−k</sub> = <sub>N</sub>C<sub>n</sub> &nbsp;(N장에서 n장 고르는 모든 경우를 "분홍이 몇 장이냐"로 나눠 센 것. 고를 수 없는 경우는 조합이 0)</li>
+        <li>따라서 Σ P(X = k) = <sub>N</sub>C<sub>n</sub>/<sub>N</sub>C<sub>n</sub> = <b>1</b> ✓</li>
+      </ol>
+      <div class="callout"><b class="tag">외울 포인트</b>2단계를 말로 설명하는 게 이 증명의 전부예요(방데르몽드 항등식).</div>
+    </div></details>
+  </article>
+
+  <article class="sec pf" data-pid="twoprop" data-tier="b">
+    <div class="pf-head"><span class="pf-tier b">수업에서 보임</span><h3>두 비율의 차: E(p̂<sub>1</sub> − p̂<sub>2</sub>), Var(p̂<sub>1</sub> − p̂<sub>2</sub>)</h3><button class="btn pf-know" type="button" aria-pressed="false">외웠어요</button></div>
+    <p class="pf-en">Show that p̂<sub>1</sub> − p̂<sub>2</sub> is an unbiased estimator of p<sub>1</sub> − p<sub>2</sub>, and find its variance (independent samples).</p>
+    <p class="pf-src"><b>근거</b> 표본비율 수업에서 "기댓값은 뺄셈이니까 잘 나눠진다"며 보였어요. 위 증명들을 이어 붙이면 되는 한 줄짜리예요.</p>
+    <details class="rv pf-proof"><summary>증명 보기 <span class="pf-hint">종이에 먼저 써 보고 열기</span></summary><div class="pf-body">
+      <ol class="steps">
+        <li>E(p̂<sub>1</sub> − p̂<sub>2</sub>) = E(p̂<sub>1</sub>) − E(p̂<sub>2</sub>) = <b>p<sub>1</sub> − p<sub>2</sub></b> → unbiased</li>
+        <li>Var(p̂<sub>1</sub> − p̂<sub>2</sub>) = Var(p̂<sub>1</sub>) + Var(p̂<sub>2</sub>) = <b><span class="fr"><i>p<sub>1</sub>(1 − p<sub>1</sub>)</i><i>n<sub>1</sub></i></span> + <span class="fr"><i>p<sub>2</sub>(1 − p<sub>2</sub>)</i><i>n<sub>2</sub></i></span></b> &nbsp;(두 표본이 독립)</li>
+      </ol>
+      <p class="pf-alt">x̄<sub>1</sub> − x̄<sub>2</sub>도 똑같아요: E = μ<sub>1</sub> − μ<sub>2</sub>, Var = σ<sub>1</sub>²/n<sub>1</sub> + σ<sub>2</sub>²/n<sub>2</sub>.</p>
+    </div></details>
+  </article>
+
+  <h3 class="h-sec pf-group" data-tier="c">안 나옴 · 선생님이 직접 빼 준 것 (결과만 외우기)</h3>
+  <article class="sec pf-out" data-tier="c">
+    <ul class="clean pf-outlist">
+      <li><b>기하분포 E(X) = 1/p, Var(X) = (1 − p)/p² 유도</b> · "그 과정하는 거 시험에 안 나온다고 했잖아요." 공식만 외우기. 예전 기말 18번에 있었지만 올해는 빠졌어요.</li>
+      <li><b>이항분포 평균·분산을 nC<sub>k</sub>로 직접 하는 증명 (Challenge Zone)</b> · "증명 자체는 시험에 안 나오게." 대신 위의 Σ(k² + k) 계산형은 나올 수 있어요.</li>
+      <li><b>E(X + Y) = E(X) + E(Y)를 시그마 두 개로 하는 증명</b> · "이거 한 번 증명하고 안 냅니다. 시험에 안 낼 거예요. 결과만 아시면 돼요."</li>
+      <li><b>큰 수의 법칙 약수렴·강수렴(네모 칸)</b> · 시험에 안 나와요. 큰 수의 법칙이 무슨 뜻인지는 설명할 수 있어야 해요.</li>
+      <li><b>정규분포 밀도함수 식</b> · 외울 필요 없어요.</li>
+      <li><b>중심극한정리 자체의 증명</b> · "더 상위 지식을 알아야" 해서 다루지 않았어요.</li>
+      <li><b>독립인 정규분포의 합이 정규분포라는 증명</b> · "증명은 좀 어려워서 생략." 결과만 쓰면 돼요.</li>
+    </ul>
+  </article>
+</section>
+
 <!-- ============ 문제 풀기 ============ -->
 <section class="panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
   <div class="sec-head" style="margin-bottom:6px"><h2>문제 풀기</h2></div>
@@ -2904,7 +3172,7 @@ $("#resetAll").addEventListener("click",e=>{
 });
 
 /* ---------- tabs ---------- */
-const TABS=["home","run","learn","practice","exam","diagram","cards"];
+const TABS=["home","run","learn","proof","practice","exam","diagram","cards"];
 const UNITK=["samp","exp","prob","cond","rv","bin","norm","clt"];
 function showTab(name,push){
   if(!TABS.includes(name)) name="home";
@@ -2917,6 +3185,7 @@ function showTab(name,push){
   if(name==="exam") exRender();
   if(name==="home") renderShellStats();
   if(name==="run") runRender();
+  if(name==="proof") pfRender();
   document.body.classList.remove("nav-open");
   window.scrollTo({top:0});
 }
@@ -4264,7 +4533,7 @@ $("#runEnd").addEventListener("click",e=>{if(e.target.closest("#runAgain")){stor
 runBuild();
 
 /* ---------- 기록 동기화 코드: 내보내기 / 가져오기(합치기) ---------- */
-const SYNC_KEYS=["answers","stars","known","recent","run","exam","lang"];
+const SYNC_KEYS=["answers","stars","known","recent","run","exam","lang","proofs"];
 const EX_RANK={intro:0,solve:1,marked:2,graded:3};
 function b64u(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function unb64u(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
@@ -4302,6 +4571,7 @@ function syncMerge(o){
   if(o.run) store.run={i:o.run.i|0,key:o.run.key,seen:Object.assign({},store.run.seen,o.run.seen||{})};
   if(o.exam&&(EX_RANK[o.exam.phase]||0)>=(EX_RANK[store.exam.phase]||0)) store.exam=o.exam;
   if(o.lang) store.lang=o.lang;
+  if(Array.isArray(o.proofs)) store.proofs=[...new Set([...(store.proofs||[]),...o.proofs])];
   save();
 }
 const EX_LABEL={intro:"시작 안 함",solve:"푸는 중",marked:"제출함",graded:"채점함"};
@@ -4343,6 +4613,36 @@ $("#syncPreview").addEventListener("click",e=>{
   $("#syncPreview").innerHTML="<div>합쳤어요. 화면을 새로 불러옵니다…</div>";
   setTimeout(()=>location.reload(),400);
 });
+
+/* ---------- 증명 암기 ---------- */
+if(!Array.isArray(store.proofs)) store.proofs=[];
+let pfView="all";
+function pfRender(){
+  const cards=$$("#panel-proof .pf"),known=new Set(store.proofs);
+  let n=0;
+  cards.forEach(c=>{
+    const k=known.has(c.dataset.pid);if(k)n++;
+    c.classList.toggle("is-known",k);
+    const b=c.querySelector(".pf-know");b.setAttribute("aria-pressed",k);b.textContent=k?"외웠어요 ✓":"외웠어요";
+    c.hidden=pfView==="todo"?k:(pfView!=="all"&&c.dataset.tier!==pfView);
+  });
+  $$("#panel-proof .pf-group").forEach(g=>{g.hidden=pfView==="todo"?g.dataset.tier==="c":(pfView!=="all"&&g.dataset.tier!==pfView);});
+  const out=$("#panel-proof .pf-out");if(out)out.hidden=pfView!=="all";
+  $$("#pfFilter button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pf===pfView));
+  $("#pfCount").textContent=`외운 증명 ${n} / ${cards.length}`;
+  const sb=$("#sbProof");if(sb)sb.textContent=`${n}/${cards.length}`;
+}
+$("#panel-proof").addEventListener("click",e=>{
+  const f=e.target.closest("#pfFilter button");
+  if(f){pfView=f.dataset.pf;pfRender();return;}
+  const b=e.target.closest(".pf-know");
+  if(!b) return;
+  const id=b.closest(".pf").dataset.pid;
+  const set=new Set(store.proofs);
+  if(set.has(id)) set.delete(id); else set.add(id);
+  store.proofs=[...set];save();pfRender();
+});
+pfRender();
 
 /* ---------- init ---------- */
 applySet("all");
