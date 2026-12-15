@@ -598,6 +598,7 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4.5" height="9" rx="1.2" fill="#DEF247"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.2" fill="#fff"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2" fill="#DEF247"/></svg></span>
     <div><b>AP Stats 기말 노트</b><span>2026-2 · AP STATISTICS I</span></div>
   </div>
+  <span data-sync-slot style="display:block"></span>
   <button class="sb-search" id="sbSearch" type="button" aria-label="개념 검색 열기"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>개념 검색</span><kbd id="sxKbd">Ctrl K</kbd></button>
   <nav class="sb-nav" role="tablist" aria-label="섹션">
     <button class="tab" role="tab" id="tab-home" data-tab="home" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>홈</button>
@@ -634,7 +635,7 @@ h3.hit{animation:hith3 2.2s ease-out;border-radius:6px}
   <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4.5" height="9" rx="1.2" fill="#DEF247"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.2" fill="#fff"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2" fill="#DEF247"/></svg></span>
   <b>AP Stats 기말 노트</b>
   <button class="iconbtn" id="searchBtn2" type="button" aria-label="개념 검색"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-  <button class="iconbtn" id="themeBtn2" type="button" aria-label="화면 모드 전환"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
+  <button class="iconbtn" id="themeBtn2" type="button" aria-label="화면 모드 전환"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button><span data-sync-slot="tight"></span>
 </header>
 <main class="wrap">
 
@@ -4797,5 +4798,6 @@ renderShellStats();
 })();
 </script>
 
+<script src="/sync/sync.js" defer></script>
 </body>
 </html>
